@@ -6,7 +6,7 @@ title: Kids
 
 ## Kids
 
-<p class="kids-intro">If you would like to contribute to their future, you can give to a 530A retirement account or a 529 education savings account. Thank you. It means more than you know.</p>
+<p class="kids-intro">If you would like to contribute to their future, you can give directly to their 530A retirement account or their 529 education savings account. Thank you, it means more than you know.<br>$100 today becomes $8130 towards their retirement, or $338 towards their education.</p>
 
 <div class="kids-rows">
   <div class="kids-row">
