@@ -338,9 +338,9 @@
 
 	.kids-row-identity {
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 		flex-wrap: wrap;
-		gap: 10px;
+		gap: 8px;
 	}
 
 	.kids-row-name {
@@ -351,11 +351,28 @@
 		color: #333;
 	}
 
+	.kids-dot {
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		flex-shrink: 0;
+		@include border-radius(50%);
+	}
+
+	.kids-dot-boy {
+		background-color: #5B9BD5;
+	}
+
+	.kids-dot-girl {
+		background-color: #D989A5;
+	}
+
 	.kids-age {
 		color: $color_meta;
 		font-size: 14px;
 		font-weight: 400;
 		letter-spacing: 0;
+		margin-left: 2px;
 	}
 
 	.kids-row-actions {
@@ -582,6 +599,14 @@ footer {
 
 	.kids-row-name {
 		color: $color_dark_h2;
+	}
+
+	.kids-dot-boy {
+		background-color: #7EB3E8;
+	}
+
+	.kids-dot-girl {
+		background-color: #E8A0B4;
 	}
 
 	.kids-age {

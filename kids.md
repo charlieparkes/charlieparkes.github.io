@@ -13,6 +13,7 @@ title: Kids
   <div class="kids-row">
     <div class="kids-row-identity">
       <span class="kids-row-name">Percy</span>
+      <span class="kids-dot kids-dot-boy" role="img" aria-label="Boy"></span>
       <span class="kids-age" data-base-timestamp="1725148800"></span>
     </div>
     <div class="kids-row-actions">
@@ -23,6 +24,7 @@ title: Kids
   <div class="kids-row">
     <div class="kids-row-identity">
       <span class="kids-row-name">Rose</span>
+      <span class="kids-dot kids-dot-girl" role="img" aria-label="Girl"></span>
       <span class="kids-age" data-base-timestamp="1772323200"></span>
     </div>
     <div class="kids-row-actions">
