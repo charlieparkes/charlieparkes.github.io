@@ -305,6 +305,61 @@
 			}
 		}
 	}
+
+	/* Kids contribution page */
+	/* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
+	.kids-intro {
+		font-family: 'PT Serif', serif;
+		font-weight: 400;
+		font-size: 21px;
+		line-height: 35px;
+		color: $color_secondary;
+		margin: 8px 0 28px;
+	}
+
+	.kids-rows {
+		margin-top: 12px;
+		border-top: 1px solid $color_borders;
+	}
+
+	.kids-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 22px 0;
+		border-bottom: 1px solid $color_borders;
+		flex-wrap: wrap;
+	}
+
+	.kids-row-name {
+		font-size: 25px;
+		font-weight: 300;
+		letter-spacing: -0.04em;
+		line-height: 1em;
+		color: #333;
+	}
+
+	.kids-row-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.kids-pill {
+		display: inline-block;
+		border: 1px solid $color_borders;
+		@include border-radius(999px);
+		padding: 8px 16px;
+		font-size: 14px;
+		font-weight: 400;
+		color: $color_links;
+
+		&:hover {
+			text-decoration: none;
+			border-color: #b5b8bc;
+		}
+	}
 }
 
 /* Footer */
@@ -354,6 +409,11 @@ footer {
 			flex: 1 1 100%;
 		}
 	}
+
+	.kids-intro {
+		font-size: 18px;
+		line-height: 30px;
+	}
 }
 
 @media (max-width: 570px)
@@ -376,6 +436,16 @@ footer {
 		line-height: 30px;
 	}
 
+	.kids-intro {
+		font-size: 18px;
+		line-height: 30px;
+	}
+
+	.kids-row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
 	article .body blockquote h3 {
 		font-size: 22px;
 		line-height: 1.2em;
@@ -390,6 +460,11 @@ footer {
 	}
 
 	article .body > p {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	.kids-intro {
 		font-size: 16px;
 		line-height: 24px;
 	}
@@ -475,6 +550,29 @@ footer {
 					background-color: rgba(255,255,255,0.07);
 				}
 			}
+		}
+	}
+
+	.kids-intro {
+		color: $color_dark_secondary;
+	}
+
+	.kids-rows,
+	.kids-row {
+		border-color: $color_dark_borders;
+	}
+
+	.kids-row-name {
+		color: $color_dark_h2;
+	}
+
+	.kids-pill {
+		border-color: rgba(255,255,255,0.12);
+		color: $color_dark_links;
+
+		&:hover {
+			border-color: rgba(255,255,255,0.2);
+			background-color: rgba(255,255,255,0.07);
 		}
 	}
 

@@ -1,0 +1,26 @@
+---
+layout: default
+permalink: /kids/
+title: Kids
+---
+
+## Kids
+
+<p class="kids-intro">If you would like to contribute to their future, you can give to a 530A retirement account or a 529 education savings account. Thank you. It means more than you know.</p>
+
+<div class="kids-rows">
+  <div class="kids-row">
+    <div class="kids-row-name">Percy</div>
+    <div class="kids-row-actions">
+      <a class="kids-pill" href="#">530A (Retirement)</a>
+      <a class="kids-pill" href="#">529 (Education)</a>
+    </div>
+  </div>
+  <div class="kids-row">
+    <div class="kids-row-name">Rose</div>
+    <div class="kids-row-actions">
+      <a class="kids-pill" href="#">530A (Retirement)</a>
+      <a class="kids-pill" href="#">529 (Education)</a>
+    </div>
+  </div>
+</div>
