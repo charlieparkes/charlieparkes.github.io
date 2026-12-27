@@ -321,6 +321,15 @@
 		margin-bottom: 28px;
 	}
 
+	.kids-money {
+		color: #6A8F72;
+		background-color: rgba(106, 143, 114, 0.12);
+		padding: 0.04em 0.3em;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+		@include border-radius(4px);
+	}
+
 	.kids-rows {
 		margin-top: 12px;
 		border-top: 1px solid $color_borders;
@@ -591,6 +600,11 @@ footer {
 
 	.kids-intro {
 		color: $color_dark_secondary;
+	}
+
+	.kids-money {
+		color: #A8C4AE;
+		background-color: rgba(168, 196, 174, 0.14);
 	}
 
 	.kids-rows,

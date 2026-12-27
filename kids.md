@@ -7,7 +7,7 @@ title: Kids
 ## Kids
 
 <p class="kids-intro">If you would like to contribute to their future, you can give directly to their 530A retirement account or their 529 education savings account.</p>
-<p class="kids-intro">A gift of $100 today becomes $8130 towards their retirement, or $338 towards their education.</p>
+<p class="kids-intro">A gift of <span class="kids-money">$100</span> today becomes <span class="kids-money">$8130</span> towards their retirement, or <span class="kids-money">$338</span> towards their education.</p>
 <p class="kids-intro">Thank you, it means more than you know!</p>
 
 <div class="kids-rows">
