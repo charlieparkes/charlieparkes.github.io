@@ -338,7 +338,7 @@
 
 	.kids-row-identity {
 		display: flex;
-		align-items: center;
+		align-items: baseline;
 		flex-wrap: wrap;
 		gap: 8px;
 	}
@@ -356,6 +356,7 @@
 		width: 8px;
 		height: 8px;
 		flex-shrink: 0;
+		align-self: baseline;
 		@include border-radius(50%);
 	}
 
