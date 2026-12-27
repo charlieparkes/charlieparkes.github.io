@@ -10,17 +10,25 @@ title: Kids
 
 <div class="kids-rows">
   <div class="kids-row">
-    <div class="kids-row-name">Percy</div>
+    <div class="kids-row-identity">
+      <span class="kids-row-name">Percy</span>
+      <span class="kids-age" data-base-timestamp="1725148800"></span>
+    </div>
     <div class="kids-row-actions">
       <a class="kids-pill" href="#">530A (Retirement)</a>
       <a class="kids-pill" href="#">529 (Education)</a>
     </div>
   </div>
   <div class="kids-row">
-    <div class="kids-row-name">Rose</div>
+    <div class="kids-row-identity">
+      <span class="kids-row-name">Rose</span>
+      <span class="kids-age" data-base-timestamp="1772323200"></span>
+    </div>
     <div class="kids-row-actions">
       <a class="kids-pill" href="#">530A (Retirement)</a>
       <a class="kids-pill" href="#">529 (Education)</a>
     </div>
   </div>
 </div>
+
+<script src="{{ "static/js/kids.js" | relative_url }}"></script>

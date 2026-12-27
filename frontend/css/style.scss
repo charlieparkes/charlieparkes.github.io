@@ -332,12 +332,26 @@
 		flex-wrap: wrap;
 	}
 
+	.kids-row-identity {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
 	.kids-row-name {
 		font-size: 25px;
 		font-weight: 300;
 		letter-spacing: -0.04em;
 		line-height: 1em;
 		color: #333;
+	}
+
+	.kids-age {
+		color: $color_meta;
+		font-size: 14px;
+		font-weight: 400;
+		letter-spacing: 0;
 	}
 
 	.kids-row-actions {
@@ -564,6 +578,10 @@ footer {
 
 	.kids-row-name {
 		color: $color_dark_h2;
+	}
+
+	.kids-age {
+		color: $color_dark_meta;
 	}
 
 	.kids-pill {
