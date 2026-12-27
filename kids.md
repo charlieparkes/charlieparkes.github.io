@@ -26,7 +26,7 @@ title: Kids
     </div>
     <div class="kids-row-actions">
       <a class="kids-pill" href="https://contribute.trumpaccount.com/rosem-36f81308/?secret=8YaZnHrYM3NjLmGAmx6H1wr">530A (Retirement)</a>
-      <a class="kids-pill" href="#">529 (Education)</a>
+      <a class="kids-pill" href="https://go.fidelity.com/lGul1M">529 (Education)</a>
     </div>
   </div>
 </div>
