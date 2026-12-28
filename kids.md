@@ -7,7 +7,7 @@ title: Kids
 ## Kids
 
 <p class="kids-intro">Growing up, I often received money in birthday cards and Christmas cards from grandparents and god-parents. These days, we are fortunate to have a wealth of better options for gifting which create a long-term impact on each kid's future.</p>
-<p class="kids-intro">You can gift directly towards each kid's retirement&nbsp;(530A) or education&nbsp;(529).</p>
+<p class="kids-intro">You can contribute directly towards retirement&nbsp;(530A) or education&nbsp;(529).</p>
 <p class="kids-intro">A gift of <span class="kids-money">$100</span> today becomes <span class="kids-money">$338</span> towards their college, or <span class="kids-money">$8130</span> towards their retirement.</p>
 <p class="kids-intro">Thank you!</p>
 
