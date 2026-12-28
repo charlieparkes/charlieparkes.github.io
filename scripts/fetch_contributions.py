@@ -110,6 +110,8 @@ def calendar_to_payload(
             count = day.get("contributionCount")
             if not isinstance(count, int) or count < 0:
                 sys.exit(f"error: invalid contributionCount {count!r}")
+            if count == 0:
+                continue
             days.append(
                 {
                     "date": day["date"],
@@ -117,7 +119,8 @@ def calendar_to_payload(
                     "level": map_level(day["contributionLevel"]),
                 }
             )
-        weeks.append({"days": days})
+        if days:
+            weeks.append({"days": days})
 
     total = calendar.get("totalContributions")
     if not isinstance(total, int) or total < 0:
