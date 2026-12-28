@@ -349,7 +349,7 @@
 	$activity_micro: 3.5px;
 
 	.activity {
-		margin-top: 32px;
+		margin-top: 0;
 		clear: both;
 	}
 
@@ -360,7 +360,7 @@
 		margin-bottom: 14px;
 
 		h2 {
-			margin: 0 0 0 -3px;
+			margin: 21px 0 0 -3px;
 		}
 	}
 
@@ -498,7 +498,8 @@
 
 	/* Experience timeline */
 	/* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
-	#experience {
+	#experience,
+	#projects {
 		margin-top: 48px;
 		margin-bottom: 18px;
 	}
@@ -745,6 +746,11 @@ footer {
 	.activity-week:nth-child(-n+27),
 	.activity-month:nth-child(-n+27) {
 		display: none;
+	}
+
+	#experience,
+	#projects {
+		margin-top: 40px;
 	}
 
 	.kids-intro {
