@@ -298,13 +298,30 @@
 					margin-right: 8px;
 				}
 
-				> .year {
+				> .meta {
+					display: inline-flex;
+					align-items: center;
+					gap: 8px;
 					color: $color_meta;
 					font-size: 14px;
 					font-weight: 400;
 					letter-spacing: 0;
 					margin-left: 2px;
 					white-space: nowrap;
+				}
+
+				.stat {
+					display: inline-flex;
+					align-items: center;
+					gap: 3px;
+				}
+
+				.stat-icon {
+					width: 14px;
+					height: 14px;
+					display: block;
+					flex: 0 0 14px;
+					overflow: hidden;
 				}
 			}
 
@@ -613,7 +630,7 @@ footer {
 				}
 			}
 
-			& .name > .year {
+			& .name > .meta {
 				color: $color_dark_meta;
 			}
 		}
