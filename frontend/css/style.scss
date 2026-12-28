@@ -288,12 +288,23 @@
 			}
 
 			& .name {
-				display: block;
+				display: flex;
+				align-items: baseline;
+				gap: 8px;
 				float: left;
 				margin-bottom: 8px;
 
 				> .icon_wrap {
 					margin-right: 8px;
+				}
+
+				> .year {
+					color: $color_meta;
+					font-size: 14px;
+					font-weight: 400;
+					letter-spacing: 0;
+					margin-left: 2px;
+					white-space: nowrap;
 				}
 			}
 
@@ -600,6 +611,10 @@ footer {
 					border-color: rgba(0,0,0,0);
 					background-color: rgba(255,255,255,0.07);
 				}
+			}
+
+			& .name > .year {
+				color: $color_dark_meta;
 			}
 		}
 	}

@@ -10,6 +10,7 @@ layout: default
     <div class="box project_inner clear">
       <div class="name clear">
         <a href="{{ project.url }}">{{ project.name }}</a>
+        <span class="year">{{ project.year }}</span>
       </div>
       <div class="desc clear">{{ project.desc }}</div>
     </div>
