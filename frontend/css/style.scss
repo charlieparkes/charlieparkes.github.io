@@ -342,14 +342,16 @@
 		gap: 16px;
 		padding: 22px 0;
 		border-bottom: 1px solid $color_borders;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 	}
 
 	.kids-row-identity {
 		display: flex;
 		align-items: baseline;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
+		flex: 0 1 auto;
 		gap: 8px;
+		min-width: 0;
 	}
 
 	.kids-row-name {
@@ -358,6 +360,7 @@
 		letter-spacing: -0.04em;
 		line-height: 1em;
 		color: #333;
+		white-space: nowrap;
 	}
 
 	.kids-dot {
@@ -383,11 +386,13 @@
 		font-weight: 400;
 		letter-spacing: 0;
 		margin-left: 2px;
+		white-space: nowrap;
 	}
 
 	.kids-row-actions {
 		display: flex;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
+		flex-shrink: 0;
 		gap: 8px;
 	}
 
@@ -399,6 +404,7 @@
 		font-size: 14px;
 		font-weight: 400;
 		color: $color_links;
+		white-space: nowrap;
 
 		&:hover {
 			text-decoration: none;
@@ -459,6 +465,11 @@ footer {
 		font-size: 18px;
 		line-height: 30px;
 	}
+
+	.kids-row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
 }
 
 @media (max-width: 570px)
@@ -484,11 +495,6 @@ footer {
 	.kids-intro {
 		font-size: 18px;
 		line-height: 30px;
-	}
-
-	.kids-row {
-		flex-direction: column;
-		align-items: flex-start;
 	}
 
 	article .body blockquote h3 {
