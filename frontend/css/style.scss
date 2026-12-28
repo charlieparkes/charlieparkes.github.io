@@ -379,6 +379,7 @@
 		display: flex;
 		gap: $activity_gap;
 		width: max-content;
+		overflow: visible;
 	}
 
 	.activity-months {
@@ -388,6 +389,7 @@
 
 	.activity-month {
 		flex: 0 0 $activity_slot;
+		flex-shrink: 0;
 		width: $activity_slot;
 		overflow: visible;
 		color: $color_meta;
@@ -403,33 +405,45 @@
 		flex: 0 0 $activity_slot;
 		width: $activity_slot;
 		gap: $activity_gap;
+		overflow: visible;
 	}
 
 	.activity-day {
-		appearance: none;
 		-webkit-appearance: none;
+		appearance: none;
 		position: relative;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		display: block;
 		box-sizing: border-box;
 		width: $activity_slot;
 		height: $activity_slot;
-		min-width: $activity_slot;
-		min-height: $activity_slot;
+		min-width: 0;
+		min-height: 0;
+		max-width: $activity_slot;
+		max-height: $activity_slot;
+		flex-shrink: 0;
 		margin: 0;
 		padding: 0;
 		border: 0;
 		background: transparent;
-		font-size: 0;
+		color: inherit;
+		font: inherit;
+		font-size: 16px;
 		line-height: 0;
+		overflow: visible;
 		cursor: pointer;
 		-webkit-tap-highlight-color: transparent;
+		touch-action: manipulation;
 
 		&::after {
 			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
 			display: block;
+			box-sizing: border-box;
+			pointer-events: none;
 			@include border-radius(50%);
+			@include transform_translate(-50%, -50%);
 		}
 
 		&:focus {
@@ -445,7 +459,7 @@
 		&:hover::after,
 		&:focus::after,
 		&.is-selected::after {
-			box-shadow: 0 0 0 2px $color_background, 0 0 0 3.5px $color_links;
+			box-shadow: 0 0 0 2px $color_background, 0 0 0 4px $color_links;
 		}
 	}
 
@@ -924,7 +938,7 @@ footer {
 		&:hover::after,
 		&:focus::after,
 		&.is-selected::after {
-			box-shadow: 0 0 0 2px $color_dark_background, 0 0 0 3.5px $color_dark_links;
+			box-shadow: 0 0 0 2px $color_dark_background, 0 0 0 4px $color_dark_links;
 		}
 	}
 

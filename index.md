@@ -153,28 +153,27 @@ layout: default
 
       var count = counts[iso] || 0;
       var level = count === 0 ? 0 : (levels[iso] || 0);
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "activity-day level-" + level;
-      btn.tabIndex = -1;
+      var cell = document.createElement("div");
+      cell.className = "activity-day level-" + level;
+      cell.tabIndex = -1;
       var text = formatReadout(iso, count);
-      btn.setAttribute("data-readout", text);
-      btn.setAttribute("data-date", iso);
-      btn.setAttribute("aria-label", text);
-      btn.setAttribute("role", "gridcell");
-      btn.addEventListener("mouseenter", function (event) {
+      cell.setAttribute("data-readout", text);
+      cell.setAttribute("data-date", iso);
+      cell.setAttribute("aria-label", text);
+      cell.setAttribute("role", "gridcell");
+      cell.addEventListener("mouseenter", function (event) {
         selectDay(event.currentTarget);
       });
-      btn.addEventListener("focus", function (event) {
+      cell.addEventListener("focus", function (event) {
         selectDay(event.currentTarget);
       });
-      btn.addEventListener("click", function (event) {
+      cell.addEventListener("click", function (event) {
         selectDay(event.currentTarget);
       });
-      weekEl.appendChild(btn);
+      weekEl.appendChild(cell);
 
       if (count > 0) {
-        mostRecentActive = btn;
+        mostRecentActive = cell;
       }
 
       if (new Date(dayMs).getUTCDate() === 1) {
