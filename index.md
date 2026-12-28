@@ -48,12 +48,16 @@ layout: default
 (function () {
   var DAY_MS = 24 * 60 * 60 * 1000;
   var WEEK_COUNT = 53;
+  var SLOT = 11;
+  var GAP = 2;
+  var PITCH = SLOT + GAP;
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var dataEl = document.getElementById("contributions-data");
+  var activity = document.getElementById("activity");
   var graph = document.getElementById("activity-graph");
   var monthsRow = document.getElementById("activity-months");
   var readout = document.getElementById("activity-readout");
-  if (!dataEl || !graph || !monthsRow || !readout) {
+  if (!dataEl || !activity || !graph || !monthsRow || !readout) {
     return;
   }
 
@@ -108,26 +112,123 @@ layout: default
 
   var selected = null;
   var mostRecentActive = null;
+  var weekEls = [];
+  var monthEls = [];
+  var weekMeta = [];
+  var visibleCount = 0;
 
-  function selectDay(btn) {
-    if (!btn) {
+  function selectDay(cell) {
+    if (!cell) {
       return;
     }
     if (selected) {
       selected.classList.remove("is-selected");
       selected.tabIndex = -1;
     }
-    selected = btn;
-    btn.classList.add("is-selected");
-    btn.tabIndex = 0;
-    readout.textContent = btn.getAttribute("data-readout") || "";
+    selected = cell;
+    cell.classList.add("is-selected");
+    cell.tabIndex = 0;
+    readout.textContent = cell.getAttribute("data-readout") || "";
+  }
+
+  function isVisibleCell(cell) {
+    return !!(cell && cell.parentNode && !cell.parentNode.hidden);
+  }
+
+  function availableWidth() {
+    if (activity.clientWidth) {
+      return activity.clientWidth;
+    }
+    var col = document.getElementById("column");
+    return (col && col.clientWidth) || 0;
+  }
+
+  function weeksThatFit(width) {
+    var n = width ? Math.floor((width + GAP) / PITCH) : WEEK_COUNT;
+    if (n < 1) {
+      n = 1;
+    }
+    if (n > WEEK_COUNT) {
+      n = WEEK_COUNT;
+    }
+    return n;
+  }
+
+  function latestVisibleDay() {
+    var start = WEEK_COUNT - visibleCount;
+    for (var i = WEEK_COUNT - 1; i >= start; i--) {
+      var cells = weekEls[i].querySelectorAll("[data-date]");
+      if (cells.length) {
+        return cells[cells.length - 1];
+      }
+    }
+    return null;
+  }
+
+  function applyMonthLabels(start) {
+    var labels = [];
+    var i;
+    for (i = start; i < WEEK_COUNT; i++) {
+      labels[i] = weekMeta[i].monthStartLabel;
+    }
+    if (!labels[start] && weekMeta[start].firstDayMonth) {
+      var weeksOfMonth = 0;
+      for (i = start; i < WEEK_COUNT; i++) {
+        if (i > start && weekMeta[i].monthStartLabel) {
+          break;
+        }
+        weeksOfMonth++;
+      }
+      if (weeksOfMonth >= 2) {
+        labels[start] = weekMeta[start].firstDayMonth;
+      }
+    }
+    var lastLabelWeek = start - 99;
+    for (i = 0; i < WEEK_COUNT; i++) {
+      var text = "";
+      if (i >= start && labels[i] && i - lastLabelWeek >= 2 && WEEK_COUNT - i >= 2) {
+        text = labels[i];
+        lastLabelWeek = i;
+      }
+      monthEls[i].textContent = text;
+    }
+  }
+
+  function syncSelection(preferLatest) {
+    if (isVisibleCell(selected)) {
+      return;
+    }
+    if (!preferLatest && isVisibleCell(mostRecentActive)) {
+      selectDay(mostRecentActive);
+      return;
+    }
+    selectDay(latestVisibleDay());
+  }
+
+  function applyVisibleWeeks(count) {
+    visibleCount = count;
+    var start = WEEK_COUNT - count;
+    for (var i = 0; i < WEEK_COUNT; i++) {
+      var hide = i < start;
+      weekEls[i].hidden = hide;
+      monthEls[i].hidden = hide;
+    }
+    applyMonthLabels(start);
+  }
+
+  function updateScale() {
+    var next = weeksThatFit(availableWidth());
+    if (next === visibleCount) {
+      return;
+    }
+    applyVisibleWeeks(next);
+    syncSelection(true);
   }
 
   var endMs = utcMsFromIso(data.updated_at);
   var endDow = new Date(endMs).getUTCDay();
   var lastSunday = endMs - endDow * DAY_MS;
   var firstSunday = lastSunday - 52 * 7 * DAY_MS;
-  var lastLabelWeek = -99;
 
   graph.setAttribute("role", "grid");
   graph.setAttribute("aria-label", "Contribution activity in the last year");
@@ -137,7 +238,7 @@ layout: default
     var weekEl = document.createElement("div");
     weekEl.className = "activity-week";
     weekEl.setAttribute("role", "row");
-    var monthLabel = "";
+    var meta = { monthStartLabel: "", firstDayMonth: "" };
 
     for (var di = 0; di < 7; di++) {
       var dayMs = weekStart + di * DAY_MS;
@@ -149,6 +250,14 @@ layout: default
         spacer.setAttribute("aria-hidden", "true");
         weekEl.appendChild(spacer);
         continue;
+      }
+
+      var dayDate = new Date(dayMs);
+      if (!meta.firstDayMonth) {
+        meta.firstDayMonth = MONTHS[dayDate.getUTCMonth()];
+      }
+      if (dayDate.getUTCDate() === 1) {
+        meta.monthStartLabel = MONTHS[dayDate.getUTCMonth()];
       }
 
       var count = counts[iso] || 0;
@@ -175,21 +284,16 @@ layout: default
       if (count > 0) {
         mostRecentActive = cell;
       }
-
-      if (new Date(dayMs).getUTCDate() === 1) {
-        monthLabel = MONTHS[new Date(dayMs).getUTCMonth()];
-      }
     }
 
     graph.appendChild(weekEl);
+    weekEls.push(weekEl);
+    weekMeta.push(meta);
 
     var monthEl = document.createElement("span");
     monthEl.className = "activity-month";
-    if (monthLabel && wi - lastLabelWeek >= 2) {
-      monthEl.textContent = monthLabel;
-      lastLabelWeek = wi;
-    }
     monthsRow.appendChild(monthEl);
+    monthEls.push(monthEl);
   }
 
   graph.addEventListener("keydown", function (event) {
@@ -211,15 +315,22 @@ layout: default
     }
     event.preventDefault();
     var next = graph.querySelector('[data-date="' + isoFromUtcMs(utcMsFromIso(date) + delta * DAY_MS) + '"]');
-    if (next) {
+    if (isVisibleCell(next)) {
       selectDay(next);
       next.focus();
     }
   });
 
-  if (mostRecentActive) {
-    selectDay(mostRecentActive);
+  applyVisibleWeeks(weeksThatFit(availableWidth()));
+  syncSelection(false);
+
+  if (typeof ResizeObserver === "function") {
+    var resizeObserver = new ResizeObserver(function () {
+      updateScale();
+    });
+    resizeObserver.observe(activity);
   }
+  window.addEventListener("resize", updateScale);
 })();
 </script>
 
