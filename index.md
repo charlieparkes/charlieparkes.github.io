@@ -32,6 +32,197 @@ layout: default
 {% endfor %}
 </div>
 
+<div class="activity" id="activity">
+  <div class="activity-header">
+    <h2>Activity</h2>
+    <span class="activity-total">{{ site.data.contributions.total }} in the last year</span>
+  </div>
+  <div class="activity-months" id="activity-months" aria-hidden="true"></div>
+  <div class="activity-graph" id="activity-graph"></div>
+  <p class="activity-readout" id="activity-readout" aria-live="polite"></p>
+</div>
+
+<script type="application/json" id="contributions-data">{{ site.data.contributions | jsonify }}</script>
+<script>
+(function () {
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  var WEEK_COUNT = 53;
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var dataEl = document.getElementById("contributions-data");
+  var graph = document.getElementById("activity-graph");
+  var monthsRow = document.getElementById("activity-months");
+  var readout = document.getElementById("activity-readout");
+  if (!dataEl || !graph || !monthsRow || !readout) {
+    return;
+  }
+
+  var data;
+  try {
+    data = JSON.parse(dataEl.textContent);
+  } catch (err) {
+    return;
+  }
+  if (!data || !data.updated_at) {
+    return;
+  }
+
+  var counts = {};
+  var levels = {};
+  var weeks = data.weeks || [];
+  for (var w = 0; w < weeks.length; w++) {
+    var days = (weeks[w] && weeks[w].days) || [];
+    for (var d = 0; d < days.length; d++) {
+      var entry = days[d];
+      if (!entry || !entry.date) {
+        continue;
+      }
+      counts[entry.date] = entry.count || 0;
+      levels[entry.date] = entry.level || 0;
+    }
+  }
+
+  function utcMsFromIso(iso) {
+    var parts = String(iso).slice(0, 10).split("-");
+    return Date.UTC(+parts[0], +parts[1] - 1, +parts[2]);
+  }
+
+  function isoFromUtcMs(ms) {
+    var dt = new Date(ms);
+    var month = dt.getUTCMonth() + 1;
+    var day = dt.getUTCDate();
+    return dt.getUTCFullYear() + "-" + (month < 10 ? "0" : "") + month + "-" + (day < 10 ? "0" : "") + day;
+  }
+
+  function formatReadout(iso, count) {
+    var parts = iso.split("-");
+    var label = MONTHS[+parts[1] - 1] + " " + (+parts[2]) + ", " + parts[0];
+    if (!count) {
+      return "No contributions on " + label;
+    }
+    if (count === 1) {
+      return "1 contribution on " + label;
+    }
+    return count + " contributions on " + label;
+  }
+
+  var selected = null;
+  var mostRecentActive = null;
+
+  function selectDay(btn) {
+    if (!btn) {
+      return;
+    }
+    if (selected) {
+      selected.classList.remove("is-selected");
+      selected.tabIndex = -1;
+    }
+    selected = btn;
+    btn.classList.add("is-selected");
+    btn.tabIndex = 0;
+    readout.textContent = btn.getAttribute("data-readout") || "";
+  }
+
+  var endMs = utcMsFromIso(data.updated_at);
+  var endDow = new Date(endMs).getUTCDay();
+  var lastSunday = endMs - endDow * DAY_MS;
+  var firstSunday = lastSunday - 52 * 7 * DAY_MS;
+  var lastLabelWeek = -99;
+
+  graph.setAttribute("role", "grid");
+  graph.setAttribute("aria-label", "Contribution activity in the last year");
+
+  for (var wi = 0; wi < WEEK_COUNT; wi++) {
+    var weekStart = firstSunday + wi * 7 * DAY_MS;
+    var weekEl = document.createElement("div");
+    weekEl.className = "activity-week";
+    weekEl.setAttribute("role", "row");
+    var monthLabel = "";
+
+    for (var di = 0; di < 7; di++) {
+      var dayMs = weekStart + di * DAY_MS;
+      var iso = isoFromUtcMs(dayMs);
+
+      if (dayMs > endMs) {
+        var spacer = document.createElement("div");
+        spacer.className = "activity-day activity-day-blank";
+        spacer.setAttribute("aria-hidden", "true");
+        weekEl.appendChild(spacer);
+        continue;
+      }
+
+      var count = counts[iso] || 0;
+      var level = count === 0 ? 0 : (levels[iso] || 0);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "activity-day level-" + level;
+      btn.tabIndex = -1;
+      var text = formatReadout(iso, count);
+      btn.setAttribute("data-readout", text);
+      btn.setAttribute("data-date", iso);
+      btn.setAttribute("aria-label", text);
+      btn.setAttribute("role", "gridcell");
+      btn.addEventListener("mouseenter", function (event) {
+        selectDay(event.currentTarget);
+      });
+      btn.addEventListener("focus", function (event) {
+        selectDay(event.currentTarget);
+      });
+      btn.addEventListener("click", function (event) {
+        selectDay(event.currentTarget);
+      });
+      weekEl.appendChild(btn);
+
+      if (count > 0) {
+        mostRecentActive = btn;
+      }
+
+      if (new Date(dayMs).getUTCDate() === 1) {
+        monthLabel = MONTHS[new Date(dayMs).getUTCMonth()];
+      }
+    }
+
+    graph.appendChild(weekEl);
+
+    var monthEl = document.createElement("span");
+    monthEl.className = "activity-month";
+    if (monthLabel && wi - lastLabelWeek >= 2) {
+      monthEl.textContent = monthLabel;
+      lastLabelWeek = wi;
+    }
+    monthsRow.appendChild(monthEl);
+  }
+
+  graph.addEventListener("keydown", function (event) {
+    if (!selected) {
+      return;
+    }
+    var date = selected.getAttribute("data-date");
+    var delta = 0;
+    if (event.key === "ArrowLeft") {
+      delta = -7;
+    } else if (event.key === "ArrowRight") {
+      delta = 7;
+    } else if (event.key === "ArrowUp") {
+      delta = -1;
+    } else if (event.key === "ArrowDown") {
+      delta = 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    var next = graph.querySelector('[data-date="' + isoFromUtcMs(utcMsFromIso(date) + delta * DAY_MS) + '"]');
+    if (next) {
+      selectDay(next);
+      next.focus();
+    }
+  });
+
+  if (mostRecentActive) {
+    selectDay(mostRecentActive);
+  }
+})();
+</script>
+
 <!-- <hr class="underline"> -->
 
 <!-- ## Timeline

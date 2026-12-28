@@ -341,6 +341,161 @@
 		}
 	}
 
+	/* Activity heatmap */
+	/* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
+	$activity_slot: 11px;
+	$activity_gap: 2px;
+	$activity_dot: 10px;
+	$activity_micro: 3.5px;
+
+	.activity {
+		margin-top: 32px;
+		clear: both;
+	}
+
+	.activity-header {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		margin-bottom: 14px;
+
+		h2 {
+			margin: 0 0 0 -3px;
+		}
+	}
+
+	.activity-total {
+		color: $color_meta;
+		font-size: 14px;
+		font-weight: 400;
+		letter-spacing: 0;
+		margin-left: 2px;
+		white-space: nowrap;
+	}
+
+	.activity-months,
+	.activity-graph {
+		display: flex;
+		gap: $activity_gap;
+		width: max-content;
+	}
+
+	.activity-months {
+		margin-bottom: 6px;
+		min-height: 1.2em;
+	}
+
+	.activity-month {
+		flex: 0 0 $activity_slot;
+		width: $activity_slot;
+		overflow: visible;
+		color: $color_meta;
+		font-size: 12px;
+		font-weight: 400;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	.activity-week {
+		display: flex;
+		flex-direction: column;
+		flex: 0 0 $activity_slot;
+		width: $activity_slot;
+		gap: $activity_gap;
+	}
+
+	.activity-day {
+		appearance: none;
+		-webkit-appearance: none;
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: $activity_slot;
+		height: $activity_slot;
+		min-width: $activity_slot;
+		min-height: $activity_slot;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		font-size: 0;
+		line-height: 0;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+
+		&::after {
+			content: "";
+			display: block;
+			@include border-radius(50%);
+		}
+
+		&:focus {
+			outline: none;
+		}
+
+		&:hover,
+		&:focus,
+		&.is-selected {
+			z-index: 1;
+		}
+
+		&:hover::after,
+		&:focus::after,
+		&.is-selected::after {
+			box-shadow: 0 0 0 2px $color_background, 0 0 0 3.5px $color_links;
+		}
+	}
+
+	.activity-day-blank {
+		cursor: default;
+		pointer-events: none;
+
+		&::after {
+			content: none;
+		}
+	}
+
+	.activity-day.level-0::after {
+		width: $activity_micro;
+		height: $activity_micro;
+		background-color: #d8dce0;
+	}
+
+	.activity-day.level-1::after,
+	.activity-day.level-2::after,
+	.activity-day.level-3::after,
+	.activity-day.level-4::after {
+		width: $activity_dot;
+		height: $activity_dot;
+	}
+
+	.activity-day.level-1::after {
+		background-color: #c6dcf8;
+	}
+
+	.activity-day.level-2::after {
+		background-color: #7fb1f0;
+	}
+
+	.activity-day.level-3::after {
+		background-color: #3883e3;
+	}
+
+	.activity-day.level-4::after {
+		background-color: #0366d6;
+	}
+
+	.activity-readout {
+		margin: 10px 0 0;
+		min-height: 1.4em;
+		color: $color_meta;
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 1.4;
+	}
+
 	/* Kids contribution page */
 	/* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
 	.kids-intro {
@@ -497,6 +652,11 @@ footer {
 		}
 	}
 
+	.activity-week:nth-child(-n+27),
+	.activity-month:nth-child(-n+27) {
+		display: none;
+	}
+
 	.kids-intro {
 		font-size: 18px;
 		line-height: 30px;
@@ -642,6 +802,40 @@ footer {
 				color: $color_dark_meta;
 			}
 		}
+	}
+
+	.activity-total,
+	.activity-month,
+	.activity-readout {
+		color: $color_dark_meta;
+	}
+
+	.activity-day {
+		&:hover::after,
+		&:focus::after,
+		&.is-selected::after {
+			box-shadow: 0 0 0 2px $color_dark_background, 0 0 0 3.5px $color_dark_links;
+		}
+	}
+
+	.activity-day.level-0::after {
+		background-color: rgba(255, 255, 255, 0.14);
+	}
+
+	.activity-day.level-1::after {
+		background-color: rgba(242, 163, 101, 0.28);
+	}
+
+	.activity-day.level-2::after {
+		background-color: rgba(242, 163, 101, 0.52);
+	}
+
+	.activity-day.level-3::after {
+		background-color: rgba(242, 163, 101, 0.76);
+	}
+
+	.activity-day.level-4::after {
+		background-color: #f2a365;
 	}
 
 	.kids-intro {
