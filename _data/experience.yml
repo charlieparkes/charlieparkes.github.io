@@ -1,0 +1,20 @@
+- company: Quanata
+  title: Staff Software Engineer
+  location: San Francisco, CA · Remote
+  dates: May 2022 - Present
+  current: true
+- company: Apex Fintech Solutions
+  title: Software Engineer
+  location: Chicago, IL · Remote
+  dates: Apr 2021 - May 2022
+  current: false
+- company: Tovala
+  title: Software Engineer
+  location: Chicago, IL · Remote
+  dates: Aug 2020 - Mar 2021
+  current: false
+- company: Mintel
+  title: Lead Software Engineer
+  location: Chicago, IL · Hybrid
+  dates: Sep 2016 - Aug 2020
+  current: false
