@@ -350,7 +350,7 @@
 	$activity_micro: 3.5px;
 
 	.activity {
-		margin-top: 0;
+		margin-top: 48px;
 		clear: both;
 	}
 
@@ -361,7 +361,7 @@
 		margin-bottom: 14px;
 
 		h2 {
-			margin: 21px 0 0 -3px;
+			margin: 0 0 0 -3px;
 		}
 	}
 
@@ -499,8 +499,12 @@
 
 	/* Experience timeline */
 	/* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
-	#experience,
 	#projects {
+		margin-top: 21px;
+		margin-bottom: 18px;
+	}
+
+	#experience {
 		margin-top: 48px;
 		margin-bottom: 18px;
 	}
@@ -749,8 +753,8 @@ footer {
 		display: none;
 	}
 
-	#experience,
-	#projects {
+	.activity,
+	#experience {
 		margin-top: 40px;
 	}
 
