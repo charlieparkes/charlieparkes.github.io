@@ -193,22 +193,6 @@ layout: default
 })();
 </script>
 
-## Experience
-{: #experience}
-
-<ol class="exp-timeline">
-{% for role in site.data.experience %}
-  <li class="exp-item{% if role.current %} is-current{% endif %}">
-    <div class="exp-line1">
-      <span class="exp-company">{{ role.company }}</span>
-      <span class="exp-dates">{{ role.dates }}</span>
-    </div>
-    <div class="exp-title">{{ role.title }}</div>
-    <div class="exp-loc">{{ role.location }}</div>
-  </li>
-{% endfor %}
-</ol>
-
 ## Projects
 {: #projects}
 
@@ -239,6 +223,22 @@ layout: default
   </div>
 {% endfor %}
 </div>
+
+## Experience
+{: #experience}
+
+<ol class="exp-timeline">
+{% for role in site.data.experience %}
+  <li class="exp-item{% if role.current %} is-current{% endif %}">
+    <div class="exp-line1">
+      <span class="exp-company">{{ role.company }}</span>
+      <span class="exp-dates">{{ role.dates }}</span>
+    </div>
+    <div class="exp-title">{{ role.title }}</div>
+    <div class="exp-loc">{{ role.location }}</div>
+  </li>
+{% endfor %}
+</ol>
 
 <!-- <hr class="underline"> -->
 
