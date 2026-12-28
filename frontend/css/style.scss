@@ -379,12 +379,21 @@
 		display: flex;
 		gap: $activity_gap;
 		width: max-content;
-		overflow: visible;
 	}
 
 	.activity-months {
 		margin-bottom: 6px;
 		min-height: 1.2em;
+		overflow: hidden;
+	}
+
+	.activity-graph {
+		overflow: visible;
+	}
+
+	.activity-week[hidden],
+	.activity-month[hidden] {
+		display: none;
 	}
 
 	.activity-month {
@@ -760,11 +769,6 @@ footer {
 			flex: 1 1 100%;
 			max-width: 100%;
 		}
-	}
-
-	.activity-week:nth-child(-n+27),
-	.activity-month:nth-child(-n+27) {
-		display: none;
 	}
 
 	.activity,
