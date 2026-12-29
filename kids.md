@@ -1,9 +1,8 @@
 ---
 layout: page
 permalink: /kids/
-title: "Preparing our kids’ future"
+title: "Preparing our kids’ future."
 heading_id: kids
-gift_estimator: true
 ---
 
 <!--
@@ -12,6 +11,8 @@ gift_estimator: true
 <p class="content-intro">You can contribute directly towards retirement&nbsp;(530A) and education&nbsp;(529).</p>
 
 <div class="kids-page">
+{% include kids-gift.html %}
+
 <div class="kids-cards">
 <article class="kids-card percy">
 	<div class="kids-card-head">
