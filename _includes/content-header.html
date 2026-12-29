@@ -1,0 +1,7 @@
+{% if page.cover %}
+  <div class="meta-background" style="background-image: url({{ "static/uploads" | relative_url}}/{{ page.cover }})"></div>
+{% endif %}
+<h1 class="content-title"{% if page.heading_id %} id="{{ page.heading_id }}"{% endif %}>{{ page.title }}</h1>
+{% if include.show_date %}
+  <div class="meta">{{ page.date | date: "%B %-d, %Y" }}</div>
+{% endif %}

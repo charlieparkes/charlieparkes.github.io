@@ -1,31 +1,17 @@
 ---
-layout: default
+layout: page
 permalink: /kids/
-title: Kids
+title: "Preparing our kids’ future."
+heading_id: kids
 ---
 
-## Kids
-
-<div class="kids-page">
-<div class="kids-lead">
 <!--
 <p class="kids-intro kids-intro-story">Growing up, I often received money in birthday cards and Christmas cards from grandparents and god-parents. These days, we are fortunate to have a wealth of better options for gifting which create a long-term impact on each kid's future.</p>
 -->
-<p class="kids-intro">You can contribute directly towards retirement&nbsp;(530A) or education&nbsp;(529).</p>
-</div>
+<p class="content-intro">You can contribute directly towards retirement&nbsp;(530A) and education&nbsp;(529).</p>
 
-<div class="kids-gift">
-	<div class="kids-gift-mark" aria-hidden="true">
-		<svg class="kids-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-	</div>
-	<div class="kids-gift-body">
-		<p class="kids-intro">A gift of <label class="kids-gift-label" for="kids-gift-amount"><span class="kids-sr-only">Gift amount in dollars</span><span class="kids-money kids-gift-chip"><span class="kids-gift-prefix" aria-hidden="true">$</span><input id="kids-gift-amount" class="kids-gift-input" type="text" inputmode="decimal" value="100" autocomplete="off" spellcheck="false"></span></label> today becomes <span class="kids-money" data-kids-college>$338</span> towards their college, or <span class="kids-money" data-kids-retirement>$8130</span> towards their retirement.</p>
-	</div>
-	<div class="kids-growth">
-		<div class="kids-growth-markers" aria-hidden="true"></div>
-		<div class="kids-growth-bars" role="img" aria-label="Projected gift value from age 0 through 65. Age 18 is college. Age 65 is retirement."></div>
-	</div>
-</div>
+<div class="kids-page">
+{% include kids-gift.html %}
 
 <div class="kids-cards">
 <article class="kids-card percy">
