@@ -17,27 +17,23 @@ All code, images, and content are the intellectual property of Charlie Mathews (
 	<link rel="icon" href="/favicon.svg">
 </head>
 
-<body>
+{% assign page_type = 'other' %}
+{% if page.url == '/' or page.url == '/index.html' %}
+  {% assign page_type = 'home' %}
+{% elsif page.layout == 'post' or page.url == '/writing/' or page.url == '/writing.html' or page.url == '/writing' %}
+  {% assign page_type = 'writing' %}
+{% elsif page.url == '/kids/' or page.url == '/kids' %}
+  {% assign page_type = 'kids' %}
+{% endif %}
+
+<body data-page="{{ page_type }}">
 
 <div id="nav_curtain"></div>
 <div id="fadeout"></div>
 
+{% include site-header.html %}
+
 <div id="column">
-	<header>
-		<a id="logo" href="/">
-		<div id="picture_border"><div id="picture"></div></div>
-		<div id="title">Charlie Mathews</div>
-		</a>
-
-		<div id="social">
-			<ul>
-				<li><a class="link" href="https://github.com/charlieparkes"><div class="icon_wrap"><svg title="Github" class="icon icon_github"><use xlink:href="{{ "static/img/icons.svg" | relative_url }}#logo-github"/></svg></div></a></li>
-				<li><a class="link" href="https://linkedin.com/in/charlesparkes"><div class="icon_wrap"><svg title="Linkedin" class="icon icon_linkedin"><use xlink:href="{{ "static/img/icons.svg" | relative_url }}#logo-linkedin"/></svg></div></a></li>
-				<!--<li><a class="link" href="https://instagram.com/charliemathews"><div class="icon_wrap"><svg title="Instagram" class="icon icon_instagram"><use xlink:href="{{ "static/img/icons.svg" | relative_url }}#logo-instagram"/></svg></div></a></li>-->
-			</ul>
-		</div>
-	</header>
-
 	<section id="content">
 		{{ content }}
 	</section>
@@ -45,5 +41,6 @@ All code, images, and content are the intellectual property of Charlie Mathews (
 	<footer><a href="https://github.com/alphachai/alphachai.github.io">Crafted with &hearts;</a></footer>
 </div> <!-- end of #column -->
 
+<script src="{{ "static/js/header.js" | relative_url }}"></script>
 </body>
 </html>

@@ -1,0 +1,78 @@
+{% assign is_home = false %}
+{% if page.url == '/' or page.url == '/index.html' %}
+  {% assign is_home = true %}
+{% endif %}
+
+{% assign writing_active = false %}
+{% if page.layout == 'post' or page.url == '/writing/' or page.url == '/writing.html' or page.url == '/writing' %}
+  {% assign writing_active = true %}
+{% endif %}
+
+{% if is_home %}
+  {% assign projects_href = '#projects' %}
+  {% assign activity_href = '#activity' %}
+  {% assign experience_href = '#experience' %}
+{% else %}
+  {% assign projects_href = '/#projects' %}
+  {% assign activity_href = '/#activity' %}
+  {% assign experience_href = '/#experience' %}
+{% endif %}
+
+{% assign writing_href = '/writing/' | relative_url %}
+{% assign icons_href = 'static/img/icons.svg' | relative_url %}
+
+<header class="site-header" id="site-header">
+  <div class="site-header-bg" aria-hidden="true"></div>
+  <div class="site-header-inner">
+    <a class="site-logo" href="{{ '/' | relative_url }}" aria-label="Charlie Mathews home">
+      <span class="site-avatar-wrap" id="picture_border">
+        <span class="site-avatar" id="picture"></span>
+      </span>
+      <span class="site-name">
+        <span class="name-first">Charlie</span><span class="name-last">&nbsp;Mathews</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="{{ projects_href }}" data-section="projects"{% if is_home %} class="is-active" aria-current="location"{% endif %}>Projects</a>
+      <a href="{{ activity_href }}" data-section="activity">Activity</a>
+      <a href="{{ experience_href }}" data-section="experience">Experience</a>
+      <div class="writing-item">
+        <a href="{{ writing_href }}" class="writing-link{% if writing_active %} is-active{% endif %}"{% if writing_active %} aria-current="page"{% endif %}>Writing</a>
+        <button type="button" class="writing-toggle" aria-expanded="false" aria-controls="writing-menu" aria-label="Show recent posts">
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <div class="writing-menu" id="writing-menu" hidden>
+          {% assign recent_shown = 0 %}
+          {% for post in site.posts %}
+            {% if post.hidden != true %}
+              {% if recent_shown == 0 %}
+          <div class="menu-label">Recent writing</div>
+          <ul class="recent-list">
+              {% endif %}
+              {% if recent_shown < 3 %}
+            <li>
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+              <span>{{ post.date | date: "%b %-d, %Y" }}</span>
+            </li>
+              {% assign recent_shown = recent_shown | plus: 1 %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% if recent_shown > 0 %}
+          </ul>
+          {% endif %}
+          <a class="all-writing" href="{{ writing_href }}">All writing &rarr;</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="site-social" id="social">
+      <ul>
+        <li><a class="link" aria-label="GitHub" href="https://github.com/charlieparkes"><div class="icon_wrap"><svg title="Github" class="icon icon_github"><use xlink:href="{{ icons_href }}#logo-github"/></svg></div></a></li>
+        <li><a class="link" aria-label="LinkedIn" href="https://linkedin.com/in/charlesparkes"><div class="icon_wrap"><svg title="Linkedin" class="icon icon_linkedin"><use xlink:href="{{ icons_href }}#logo-linkedin"/></svg></div></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<div class="site-header-spacer" id="header-spacer" aria-hidden="true"></div>

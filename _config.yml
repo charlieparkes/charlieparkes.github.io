@@ -3,3 +3,7 @@ email: charlie@charliemathews.com
 baseurl: ""
 url: "https://charliemathews.com"
 github_username:  alphachai
+exclude:
+  - frontend/node_modules
+  - node_modules
+  - vendor
