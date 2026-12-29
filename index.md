@@ -36,11 +36,10 @@ layout: default
 <div class="activity" id="activity">
   <div class="activity-header">
     <h2>Activity</h2>
-    <span class="activity-total">{{ site.data.contributions.total }} in the last year</span>
   </div>
   <div class="activity-months" id="activity-months" aria-hidden="true"></div>
   <div class="activity-graph" id="activity-graph"></div>
-  <p class="activity-readout" id="activity-readout" aria-live="polite"></p>
+  <p class="activity-readout" id="activity-readout" aria-live="polite">{{ site.data.contributions.total }} in the last year</p>
 </div>
 
 <script type="application/json" id="contributions-data">{{ site.data.contributions | jsonify }}</script>
@@ -71,6 +70,7 @@ layout: default
     return;
   }
 
+  var yearSummary = (typeof data.total === "number" ? data.total : 0) + " in the last year";
   var counts = {};
   var levels = {};
   var weeks = data.weeks || [];
@@ -133,7 +133,7 @@ layout: default
       selected.tabIndex = -1;
       selected = null;
     }
-    readout.textContent = "";
+    readout.textContent = yearSummary;
     ensureTabStop();
   }
 
