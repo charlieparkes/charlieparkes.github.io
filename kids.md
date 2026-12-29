@@ -23,7 +23,7 @@ title: Kids
 	</div>
 	<div class="kids-growth">
 		<div class="kids-growth-markers" aria-hidden="true"></div>
-		<div class="kids-growth-bars" role="img" aria-label="Projected gift value from age 0 through 64. Age 18 is college. Age 64 is retirement."></div>
+		<div class="kids-growth-bars" role="img" aria-label="Projected gift value from age 0 through 65. Age 18 is college. Age 65 is retirement."></div>
 	</div>
 </div>
 

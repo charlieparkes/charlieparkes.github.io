@@ -42,17 +42,18 @@
 
 (function () {
 	// Published $100 example on this page: $338 college, $8130 retirement.
-	// $338 / $100 = 3.38, and 1.07^18 = 3.37993, so college is 7% annual
-	// compounding for 18 years (age 18).
-	// $8130 / $100 = 81.30, and 1.07^65 = 81.2728, so retirement is 7% annual
-	// compounding for 65 years, with the published page rounding $8127 to $8130.
-	// Sentence amounts scale from those published $100 figures so $100 still
+	// College is 7% annual compounding for 18 years (age 18): 1.07^18 = 3.37993,
+	// so $100 becomes $338.
+	// Retirement is 7% annual compounding for 65 years (age 65): 1.07^65 = 81.2728,
+	// so $100 becomes $8127, which the original page published as $8130.
+	// Sentence amounts and the age-18 / age-65 markers scale linearly from those
+	// published $100 figures so they stay consistent with each other: $100 still
 	// prints $338 and $8130. Chart bars use the same 7% rate:
-	// value(age) = gift * 1.07^age for ages 0 through 64.
+	// value(age) = gift * 1.07^age for ages 0 through 65.
 	var ANNUAL_RATE = 1.07;
 	var COLLEGE_AGE = 18;
-	var RETIREMENT_AGE = 64;
-	var MAX_AGE = 64;
+	var RETIREMENT_AGE = 65;
+	var MAX_AGE = 65;
 	var BASE_GIFT = 100;
 	var COLLEGE_AT_100 = 338;
 	var RETIREMENT_AT_100 = 8130;
@@ -175,9 +176,9 @@
 		setMarker(RETIREMENT_AGE, retirementValue(gift));
 		barsWrap.setAttribute(
 			"aria-label",
-			"Projected gift value from age 0 through 64. Age 18 is " +
+			"Projected gift value from age 0 through 65. Age 18 is " +
 				formatDollars(collegeValue(gift)) +
-				" towards college. Age 64 is " +
+				" towards college. Age 65 is " +
 				formatDollars(retirementValue(gift)) +
 				" towards retirement."
 		);
