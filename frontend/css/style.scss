@@ -99,6 +99,7 @@
 	/* Header / Title */
 	/* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
 	$header_height: 50px;
+	$header_photo_radius: $header_height * 0.5;
 
 	header {
 		padding: 50px 0 0;
@@ -120,13 +121,13 @@
 		& #picture_border {
 			float: left;
 			padding: $titlePhoto_borderWidth;
-			@include border-radius($header_height/2);
+			@include border-radius($header_photo_radius);
 			// @include box-shadow(0, 0, 0px, 0px, #afafaf);
 			z-index: 15;
 		}
 
 		& #picture {
-			@include border-radius($header_height/2);
+			@include border-radius($header_photo_radius);
 			width: $titlePhoto_backgroundDiameter;
 			height: $titlePhoto_backgroundDiameter;
 			background-color: $color_titlePhoto;
