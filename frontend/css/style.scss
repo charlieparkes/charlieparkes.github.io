@@ -59,7 +59,7 @@
 
 	.box {
 		border: 1px solid $color_borders;
-		@include border-radius(3px);
+		@include border-radius($card_radius);
 		padding: 16px;
 	}
 
@@ -231,11 +231,25 @@
 			height: 250px;
 			background: url(../uploads/2017-03-02-rose.jpg) center no-repeat;
 			background-size: cover;
+			overflow: hidden;
+			@include border-radius($card_radius);
 		}
 
 		& .body {
 			clear: both;
 			font-family: inherit;
+
+			& img {
+				display: block;
+				max-width: 100%;
+				overflow: hidden;
+				@include border-radius($card_radius);
+			}
+
+			& figure {
+				overflow: hidden;
+				@include border-radius($card_radius);
+			}
 
 			& p {
 				font-family: 'PT Serif', serif;
@@ -675,7 +689,7 @@
 		background-color: $kids_sage_soft;
 		overflow: hidden;
 		margin: 26px 0 20px;
-		@include border-radius(14px);
+		@include border-radius($card_radius);
 	}
 
 	.kids-gift-mark {
@@ -854,7 +868,7 @@
 		min-width: 0;
 		border: 1px solid $color_borders;
 		overflow: hidden;
-		@include border-radius(14px);
+		@include border-radius($card_radius);
 		@include transition(none);
 	}
 
