@@ -18,3 +18,15 @@
   location: Chicago, IL · Hybrid
   dates: Sep 2016 - Aug 2020
   current: false
+- company: Grove City College
+  title: BSc, Computer Science
+  dates: 2016
+  kind: education
+- company: Grove City College, IT Department
+  title: Support Associate
+  dates: 2013 - 2016
+  earlier: true
+- company: Telecommunications Contractor
+  title: Intern Software Engineer
+  dates: 2012 - 2014
+  earlier: true
