@@ -518,15 +518,21 @@ title: Home
       <span class="exp-dates">{{ role.dates }}</span>
     </div>
   </li>
-  {% else %}
-  <li class="exp-item{% if role.current %} is-current{% endif %}{% if role.kind == 'education' %} is-education{% endif %}">
-    {% if role.kind == 'education' %}
+  {% elsif role.kind == 'education' %}
+  <li class="exp-item is-education">
     <span class="exp-cap" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="11" height="11" focusable="false">
         <path fill="currentColor" d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
       </svg>
     </span>
-    {% endif %}
+    <div class="exp-line1">
+      <span class="exp-company">{{ role.title }}</span>
+      <span class="exp-dates">{{ role.dates }}</span>
+    </div>
+    <div class="exp-title">{{ role.company }}</div>
+  </li>
+  {% else %}
+  <li class="exp-item{% if role.current %} is-current{% endif %}">
     <div class="exp-line1">
       <span class="exp-company">{{ role.company }}</span>
       <span class="exp-dates">{{ role.dates }}</span>
