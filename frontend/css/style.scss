@@ -617,54 +617,314 @@
 
 	/* Kids contribution page */
 	/* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
-	.kids-intro {
-		font-family: 'PT Serif', serif;
-		font-weight: 400;
-		font-size: 21px;
-		line-height: 35px;
-		color: $color_secondary;
-		margin: 8px 0 12px;
+	$kids_sage: #6A8F72;
+	$kids_sage_soft: rgba(106, 143, 114, 0.10);
+	$kids_blue: #5B9BD5;
+	$kids_pink: #D989A5;
+	$kids_blue_soft: #F3F8FC;
+	$kids_pink_soft: #FCF4F7;
+
+	#kids {
+		font-size: 32px;
+		margin-bottom: 20px;
 	}
 
-	.kids-intro:last-of-type {
-		margin-bottom: 28px;
+	.kids-page,
+	.kids-page *,
+	.kids-page *::before,
+	.kids-page *::after {
+		box-sizing: border-box;
+	}
+
+	.kids-sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.kids-lead {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.kids-intro {
+		font-family: 'Open Sans', sans-serif;
+		font-weight: 300;
+		font-size: 16px;
+		line-height: 1.65;
+		color: $color_secondary;
+		margin: 0;
+	}
+
+	.kids-intro-story {
+		font-family: 'PT Serif', serif;
+		font-weight: 400;
+		font-size: 20px;
+		line-height: 1.65;
 	}
 
 	.kids-money {
-		color: #6A8F72;
-		background-color: rgba(106, 143, 114, 0.12);
+		color: $kids_sage;
+		background-color: $kids_sage_soft;
 		padding: 0.04em 0.3em;
 		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
 		@include border-radius(4px);
 	}
 
-	.kids-rows {
-		margin-top: 12px;
-		border-top: 1px solid $color_borders;
+	.kids-ico {
+		width: 17px;
+		height: 17px;
+		flex: none;
+		stroke: currentColor;
 	}
 
-	.kids-row {
+	.kids-gift {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: start;
+		column-gap: 16px;
+		background-color: $kids_sage_soft;
+		overflow: hidden;
+		margin: 26px 0 20px;
+		@include border-radius(14px);
+	}
+
+	.kids-gift-mark {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		padding: 22px 0;
-		border-bottom: 1px solid $color_borders;
-		flex-wrap: nowrap;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		margin: 20px 0 0 22px;
+		background-color: $color_background;
+		color: $kids_sage;
+		@include border-radius(50%);
 	}
 
-	.kids-row-identity {
-		display: flex;
+	.kids-gift-body {
+		min-width: 0;
+		padding: 20px 22px 0 0;
+	}
+
+	.kids-gift .kids-intro {
+		font-size: 17px;
+		line-height: 1.8;
+	}
+
+	.kids-gift .kids-money {
+		background-color: $color_background;
+		padding: 1px 6px;
+		font-weight: 400;
+		@include border-radius(6px);
+	}
+
+	.kids-gift-label {
+		display: inline;
+	}
+
+	.kids-gift-chip {
+		display: inline-flex;
 		align-items: baseline;
-		flex-wrap: nowrap;
-		flex: 0 1 auto;
-		gap: 8px;
+		vertical-align: baseline;
+	}
+
+	.kids-gift-chip:focus-within {
+		outline: 2px solid $color_links;
+		outline-offset: 2px;
+	}
+
+	.kids-gift-input {
+		display: inline-block;
+		width: 3.2ch;
+		min-width: 2ch;
+		max-width: 9ch;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-variant-numeric: tabular-nums;
+		line-height: inherit;
+		box-shadow: none;
+		caret-color: $kids_sage;
+		-webkit-appearance: none;
+		appearance: none;
+	}
+
+	.kids-gift-input:focus {
+		outline: none;
+	}
+
+	.kids-growth {
+		grid-column: 1 / -1;
+		position: relative;
+		height: 100px;
+		margin-top: 12px;
+	}
+
+	.kids-growth:not(.is-ready) {
+		display: none;
+	}
+
+	.kids-growth-bars {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		display: flex;
+		align-items: flex-end;
+		gap: 1px;
+		height: 56px;
+		overflow: hidden;
+	}
+
+	.kids-growth-bar {
+		flex: 1 1 0;
+		min-width: 0;
+		height: 2px;
+		background-color: rgba(106, 143, 114, 0.28);
+	}
+
+	.kids-growth-bar.is-marker {
+		flex: 1.6 1 0;
+		background-color: rgba(106, 143, 114, 0.72);
+	}
+
+	.kids-growth-markers {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		bottom: 56px;
+		pointer-events: none;
+	}
+
+	.kids-growth-marker {
+		position: absolute;
+		bottom: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		color: $kids_sage;
+		font-family: 'Open Sans', sans-serif;
+		font-size: 11px;
+		font-weight: 400;
+		line-height: 1.15;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		transform: translateX(-50%);
+	}
+
+	.kids-growth-marker.is-end {
+		left: auto;
+		right: 8px;
+		align-items: flex-end;
+		transform: none;
+	}
+
+	.kids-growth-amount {
+		font-size: 11px;
+	}
+
+	.kids-growth-age {
+		font-size: 10px;
+		opacity: 0.8;
+	}
+
+	.kids-growth-tick {
+		display: block;
+		width: 1px;
+		height: 10px;
+		margin-top: 1px;
+		background-color: currentColor;
+		opacity: 0.75;
+		position: relative;
+	}
+
+	.kids-growth-tick::after {
+		content: "";
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 1px;
+		height: 56px;
+		background-color: currentColor;
+		opacity: 0.28;
+	}
+
+	.kids-cards {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.kids-card {
+		clear: none;
+		margin-bottom: 0;
+		min-width: 0;
+		border: 1px solid $color_borders;
+		overflow: hidden;
+		@include border-radius(14px);
+		@include transition(none);
+	}
+
+	.kids-card.percy {
+		--kids-child: #{$kids_blue};
+		--kids-child-soft: #{$kids_blue_soft};
+	}
+
+	.kids-card.rose {
+		--kids-child: #{$kids_pink};
+		--kids-child-soft: #{$kids_pink_soft};
+	}
+
+	.kids-card-head {
+		display: flex;
+		align-items: center;
+		gap: 15px;
+		padding: 24px 22px;
+		background: var(--kids-child-soft);
+	}
+
+	.kids-monogram {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		flex: none;
+		border: 1px solid var(--kids-child);
+		background-color: $color_background;
+		color: $color_primary;
+		font-size: 25px;
+		font-weight: 300;
+		@include border-radius(50%);
+	}
+
+	.kids-identity {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
 		min-width: 0;
 	}
 
-	.kids-row-name {
-		font-size: 25px;
+	.kids-name-line {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.kids-card .kids-row-name {
+		font-size: 30px;
 		font-weight: 300;
 		letter-spacing: -0.04em;
 		line-height: 1em;
@@ -677,48 +937,98 @@
 		width: 8px;
 		height: 8px;
 		flex-shrink: 0;
-		align-self: baseline;
+		align-self: center;
 		@include border-radius(50%);
 	}
 
 	.kids-dot-boy {
-		background-color: #5B9BD5;
+		background-color: $kids_blue;
 	}
 
 	.kids-dot-girl {
-		background-color: #D989A5;
+		background-color: $kids_pink;
 	}
 
 	.kids-age {
+		margin: 0;
 		color: $color_meta;
-		font-size: 14px;
+		font-family: 'Open Sans', sans-serif;
+		font-size: 13px;
 		font-weight: 400;
 		letter-spacing: 0;
-		margin-left: 2px;
+		line-height: 1.4;
 		white-space: nowrap;
 	}
 
-	.kids-row-actions {
+	.kids-card-links {
 		display: flex;
-		flex-wrap: nowrap;
-		flex-shrink: 0;
-		gap: 8px;
+		flex-direction: column;
+		gap: 4px;
+		padding: 10px;
 	}
 
-	.kids-pill {
-		display: inline-block;
-		border: 1px solid $color_borders;
-		@include border-radius(999px);
-		padding: 8px 16px;
-		font-size: 14px;
-		font-weight: 400;
+	.kids-account {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 12px;
 		color: $color_links;
-		white-space: nowrap;
+		font-family: 'Open Sans', sans-serif;
+		text-decoration: none;
+		@include border-radius(9px);
 
 		&:hover {
+			background-color: #FAFAFA;
 			text-decoration: none;
-			border-color: #b5b8bc;
 		}
+
+		&:focus-visible {
+			outline: 2px solid $color_links;
+			outline-offset: 3px;
+		}
+	}
+
+	.kids-account + .kids-account {
+		border-top: 1px solid $color_borders;
+		@include border-radius(0);
+	}
+
+	.kids-account-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
+		height: 34px;
+		flex: none;
+		background-color: #FAFAFA;
+		color: $kids_sage;
+		border: 1px solid $color_borders;
+		@include border-radius(8px);
+	}
+
+	.kids-account-text {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		min-width: 0;
+	}
+
+	.kids-account-purpose {
+		color: $color_primary;
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.3;
+	}
+
+	.kids-account-code {
+		color: $color_links;
+		font-size: 13px;
+		line-height: 1.3;
+	}
+
+	.kids-account-arrow {
+		margin-left: auto;
+		color: $color_links;
 	}
 }
 
@@ -777,13 +1087,39 @@ footer {
 	}
 
 	.kids-intro {
-		font-size: 18px;
-		line-height: 30px;
+		font-size: 16px;
+		line-height: 1.65;
 	}
 
-	.kids-row {
-		flex-direction: column;
-		align-items: flex-start;
+	.kids-card-head {
+		padding: 18px 14px;
+		gap: 10px;
+	}
+
+	.kids-monogram {
+		display: none;
+	}
+
+	.kids-card .kids-row-name {
+		font-size: 28px;
+	}
+
+	.kids-card-links {
+		padding: 4px;
+	}
+
+	.kids-account {
+		padding: 12px 8px;
+		gap: 8px;
+	}
+
+	.kids-account-icon {
+		width: 28px;
+		height: 28px;
+	}
+
+	.kids-cards {
+		gap: 12px;
 	}
 }
 
@@ -817,8 +1153,68 @@ footer {
 	}
 
 	.kids-intro {
-		font-size: 18px;
-		line-height: 30px;
+		font-size: 16px;
+		line-height: 1.65;
+	}
+
+	.kids-intro-story {
+		font-size: 17px;
+		line-height: 1.6;
+	}
+
+	.kids-cards {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.kids-card-head {
+		padding: 16px 18px;
+		gap: 14px;
+	}
+
+	.kids-monogram {
+		display: flex;
+		width: 42px;
+		height: 42px;
+		font-size: 22px;
+	}
+
+	.kids-card-links {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0;
+		padding: 6px;
+	}
+
+	.kids-account {
+		padding: 10px;
+		position: relative;
+	}
+
+	.kids-account + .kids-account {
+		border-top: 0;
+		border-left: 1px solid $color_borders;
+	}
+
+	.kids-account-icon {
+		display: none;
+	}
+
+	.kids-gift-mark {
+		display: none;
+	}
+
+	.kids-gift {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.kids-gift-body {
+		padding: 16px 16px 0;
+	}
+
+	.kids-gift .kids-intro {
+		font-size: 16px;
+		line-height: 1.8;
 	}
 
 	article .body blockquote h3 {
@@ -841,7 +1237,11 @@ footer {
 
 	.kids-intro {
 		font-size: 16px;
-		line-height: 24px;
+		line-height: 1.65;
+	}
+
+	#kids {
+		font-size: 28px;
 	}
 
 	article .body blockquote h3 {
@@ -997,15 +1397,62 @@ footer {
 
 	.kids-money {
 		color: #A8C4AE;
-		background-color: rgba(168, 196, 174, 0.14);
+		background-color: rgba(168, 196, 174, 0.12);
 	}
 
-	.kids-rows,
-	.kids-row {
-		border-color: $color_dark_borders;
+	.kids-gift {
+		background-color: rgba(168, 196, 174, 0.12);
 	}
 
-	.kids-row-name {
+	.kids-gift-mark {
+		background-color: $color_dark_background;
+		color: #A8C4AE;
+	}
+
+	.kids-gift .kids-money {
+		background-color: $color_dark_background;
+	}
+
+	.kids-gift-chip:focus-within {
+		outline-color: $color_dark_links;
+	}
+
+	.kids-gift-input {
+		caret-color: #A8C4AE;
+	}
+
+	.kids-growth-bar {
+		background-color: rgba(168, 196, 174, 0.28);
+	}
+
+	.kids-growth-bar.is-marker {
+		background-color: rgba(168, 196, 174, 0.7);
+	}
+
+	.kids-growth-marker {
+		color: #A8C4AE;
+	}
+
+	.kids-card {
+		border-color: rgba(236, 236, 236, 0.18);
+	}
+
+	.kids-card.percy {
+		--kids-child: #7EB3E8;
+		--kids-child-soft: rgba(126, 179, 232, 0.09);
+	}
+
+	.kids-card.rose {
+		--kids-child: #E8A0B4;
+		--kids-child-soft: rgba(232, 160, 180, 0.09);
+	}
+
+	.kids-monogram {
+		background-color: $color_dark_background;
+		color: $color_dark_primary;
+	}
+
+	.kids-card .kids-row-name {
 		color: $color_dark_h2;
 	}
 
@@ -1021,14 +1468,35 @@ footer {
 		color: $color_dark_meta;
 	}
 
-	.kids-pill {
-		border-color: rgba(255,255,255,0.12);
+	.kids-account {
 		color: $color_dark_links;
 
 		&:hover {
-			border-color: rgba(255,255,255,0.2);
-			background-color: rgba(255,255,255,0.07);
+			background-color: rgba(255, 255, 255, 0.035);
 		}
+
+		&:focus-visible {
+			outline-color: $color_dark_links;
+		}
+	}
+
+	.kids-account + .kids-account {
+		border-color: rgba(236, 236, 236, 0.18);
+	}
+
+	.kids-account-icon {
+		background-color: rgba(255, 255, 255, 0.035);
+		border-color: rgba(236, 236, 236, 0.18);
+		color: #A8C4AE;
+	}
+
+	.kids-account-purpose {
+		color: $color_dark_primary;
+	}
+
+	.kids-account-code,
+	.kids-account-arrow {
+		color: $color_dark_links;
 	}
 
 	article {
