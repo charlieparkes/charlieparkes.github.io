@@ -532,14 +532,23 @@
 		}
 
 		&:hover,
-		&:focus,
+		&:focus-visible,
 		&.is-selected {
 			z-index: 1;
 		}
 
 		&:hover::after,
-		&:focus::after,
+		&:focus-visible::after,
 		&.is-selected::after {
+			box-shadow: 0 0 0 2px $color_background, 0 0 0 4px $color_links;
+		}
+
+		&.level-0:hover::after {
+			box-shadow: 0 0 0 2px $color_background, 0 0 0 4px #B6BCC3;
+		}
+
+		&.level-0.is-selected::after,
+		&.level-0:focus-visible::after {
 			box-shadow: 0 0 0 2px $color_background, 0 0 0 4px $color_links;
 		}
 	}
@@ -1438,8 +1447,17 @@ footer {
 
 	.activity-day {
 		&:hover::after,
-		&:focus::after,
+		&:focus-visible::after,
 		&.is-selected::after {
+			box-shadow: 0 0 0 2px $color_dark_background, 0 0 0 4px $color_dark_links;
+		}
+
+		&.level-0:hover::after {
+			box-shadow: 0 0 0 2px $color_dark_background, 0 0 0 4px #6B7280;
+		}
+
+		&.level-0.is-selected::after,
+		&.level-0:focus-visible::after {
 			box-shadow: 0 0 0 2px $color_dark_background, 0 0 0 4px $color_dark_links;
 		}
 	}
