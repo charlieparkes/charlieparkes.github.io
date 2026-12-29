@@ -951,24 +951,8 @@
 	.kids-card-head {
 		display: flex;
 		align-items: center;
-		gap: 15px;
 		padding: 24px 22px;
 		background: var(--kids-child-soft);
-	}
-
-	.kids-monogram {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 48px;
-		height: 48px;
-		flex: none;
-		border: 1px solid var(--kids-child);
-		background-color: $color_background;
-		color: $color_primary;
-		font-size: 25px;
-		font-weight: 300;
-		@include border-radius(50%);
 	}
 
 	.kids-identity {
@@ -1147,11 +1131,6 @@ footer {
 
 	.kids-card-head {
 		padding: 18px 14px;
-		gap: 10px;
-	}
-
-	.kids-monogram {
-		display: none;
 	}
 
 	.kids-card .kids-row-name {
@@ -1224,14 +1203,6 @@ footer {
 
 	.kids-card-head {
 		padding: 16px 18px;
-		gap: 14px;
-	}
-
-	.kids-monogram {
-		display: flex;
-		width: 42px;
-		height: 42px;
-		font-size: 22px;
 	}
 
 	.kids-card-links {
@@ -1507,11 +1478,6 @@ footer {
 	.kids-card.rose {
 		--kids-child: #E8A0B4;
 		--kids-child-soft: rgba(232, 160, 180, 0.09);
-	}
-
-	.kids-monogram {
-		background-color: $color_dark_background;
-		color: $color_dark_primary;
 	}
 
 	.kids-card .kids-row-name {
