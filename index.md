@@ -181,6 +181,8 @@ title: Home
   var weekEls = [];
   var monthEls = [];
   var weekMeta = [];
+  var dayCells = [];
+  var hoverMonth = null;
   var visibleCount = 0;
 
   function ensureTabStop() {
@@ -338,7 +340,7 @@ title: Home
     var weekEl = document.createElement("div");
     weekEl.className = "activity-week";
     weekEl.setAttribute("role", "row");
-    var meta = { monthStartLabel: "", firstDayMonth: "" };
+    var meta = { monthStartLabel: "", firstDayMonth: "", monthStartKey: "", firstDayKey: "" };
 
     for (var di = 0; di < 7; di++) {
       var dayMs = weekStart + di * DAY_MS;
@@ -353,11 +355,14 @@ title: Home
       }
 
       var dayDate = new Date(dayMs);
+      var monthKey = iso.slice(0, 7);
       if (!meta.firstDayMonth) {
         meta.firstDayMonth = MONTHS[dayDate.getUTCMonth()];
+        meta.firstDayKey = monthKey;
       }
       if (dayDate.getUTCDate() === 1) {
         meta.monthStartLabel = MONTHS[dayDate.getUTCMonth()];
+        meta.monthStartKey = monthKey;
       }
 
       var count = counts[iso] || 0;
@@ -368,6 +373,7 @@ title: Home
       var text = formatReadout(iso, count);
       cell.setAttribute("data-readout", text);
       cell.setAttribute("data-date", iso);
+      cell.setAttribute("data-month", monthKey);
       cell.setAttribute("aria-label", text);
       cell.setAttribute("role", "gridcell");
       cell.addEventListener("mousedown", function (event) {
@@ -387,6 +393,7 @@ title: Home
         selectDay(event.currentTarget);
       });
       weekEl.appendChild(cell);
+      dayCells.push(cell);
     }
 
     graph.appendChild(weekEl);
@@ -395,6 +402,9 @@ title: Home
 
     var monthEl = document.createElement("span");
     monthEl.className = "activity-month";
+    if (meta.monthStartKey || meta.firstDayKey) {
+      monthEl.setAttribute("data-month", meta.monthStartKey || meta.firstDayKey);
+    }
     monthsRow.appendChild(monthEl);
     monthEls.push(monthEl);
   }
@@ -435,6 +445,56 @@ title: Home
 
   applyVisibleWeeks(weeksThatFit(availableWidth()));
   clearSelection();
+
+  function monthKeyFromTarget(target) {
+    var day = target.closest("[data-date]");
+    if (day && graph.contains(day)) {
+      return day.getAttribute("data-month") || day.getAttribute("data-date").slice(0, 7);
+    }
+    var label = target.closest(".activity-month[data-month]");
+    if (label && monthsRow.contains(label)) {
+      return label.getAttribute("data-month");
+    }
+    return null;
+  }
+
+  function setHoverMonth(key) {
+    if (key === hoverMonth) {
+      return;
+    }
+    hoverMonth = key;
+    for (var i = 0; i < dayCells.length; i++) {
+      var cell = dayCells[i];
+      var on = !!(key && cell.getAttribute("data-month") === key && cell.classList.contains("level-0"));
+      if (on) {
+        cell.classList.add("is-month-hover");
+      } else {
+        cell.classList.remove("is-month-hover");
+      }
+    }
+  }
+
+  function onMonthPointerOver(event) {
+    var key = monthKeyFromTarget(event.target);
+    if (key) {
+      setHoverMonth(key);
+    }
+  }
+
+  function onMonthPointerLeave(event) {
+    var to = event.relatedTarget;
+    if (to && (graph.contains(to) || monthsRow.contains(to))) {
+      return;
+    }
+    setHoverMonth(null);
+  }
+
+  if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+    graph.addEventListener("mouseover", onMonthPointerOver);
+    monthsRow.addEventListener("mouseover", onMonthPointerOver);
+    graph.addEventListener("mouseleave", onMonthPointerLeave);
+    monthsRow.addEventListener("mouseleave", onMonthPointerLeave);
+  }
 
   if (typeof ResizeObserver === "function") {
     var resizeObserver = new ResizeObserver(function () {

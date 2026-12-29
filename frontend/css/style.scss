@@ -557,6 +557,7 @@
 		width: $activity_micro;
 		height: $activity_micro;
 		background-color: #d8dce0;
+		transition: background-color 120ms ease;
 	}
 
 	.activity-day.level-1::after,
@@ -588,6 +589,7 @@
 		min-height: 1.4em;
 		color: $color_meta;
 		font-size: 14px;
+		font-style: italic;
 		font-weight: 400;
 		line-height: 1.4;
 	}
@@ -1550,5 +1552,17 @@ footer {
 
 	footer {
 		color: $color_dark_meta;
+	}
+}
+
+@media (hover: hover) {
+	.activity-day.level-0.is-month-hover::after {
+		background-color: #c8cdd3;
+	}
+}
+
+@media (prefers-color-scheme: dark) and (hover: hover) {
+	.activity-day.level-0.is-month-hover::after {
+		background-color: rgba(255, 255, 255, 0.22);
 	}
 }
