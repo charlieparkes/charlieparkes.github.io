@@ -8,7 +8,7 @@ heading_id: kids
 <!--
 <p class="kids-intro kids-intro-story">Growing up, I often received money in birthday cards and Christmas cards from grandparents and god-parents. These days, we are fortunate to have a wealth of better options for gifting which create a long-term impact on each kid's future.</p>
 -->
-<p class="content-intro">You can contribute directly towards retirement&nbsp;(530A) and education&nbsp;(529).</p>
+<p class="content-intro">You can contribute directly towards their education&nbsp;(529) and their retirement&nbsp;(530A).</p>
 
 <div class="kids-page">
 {% include kids-gift.html %}
@@ -16,7 +16,6 @@ heading_id: kids
 <div class="kids-cards">
 <article class="kids-card percy">
 	<div class="kids-card-head">
-		<div class="kids-monogram" aria-hidden="true">P</div>
 		<div class="kids-identity">
 			<span class="kids-name-line">
 				<span class="kids-row-name">Percy</span>
@@ -50,7 +49,6 @@ heading_id: kids
 </article>
 <article class="kids-card rose">
 	<div class="kids-card-head">
-		<div class="kids-monogram" aria-hidden="true">R</div>
 		<div class="kids-identity">
 			<span class="kids-name-line">
 				<span class="kids-row-name">Rose</span>
