@@ -231,11 +231,25 @@
 			height: 250px;
 			background: url(../uploads/2017-03-02-rose.jpg) center no-repeat;
 			background-size: cover;
+			overflow: hidden;
+			@include border-radius($card_radius);
 		}
 
 		& .body {
 			clear: both;
 			font-family: inherit;
+
+			& img {
+				display: block;
+				max-width: 100%;
+				overflow: hidden;
+				@include border-radius($card_radius);
+			}
+
+			& figure {
+				overflow: hidden;
+				@include border-radius($card_radius);
+			}
 
 			& p {
 				font-family: 'PT Serif', serif;
