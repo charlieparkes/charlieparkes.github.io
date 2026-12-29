@@ -752,9 +752,10 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: start;
 		column-gap: 16px;
+		width: 100%;
 		background-color: $kids_sage_soft;
 		overflow: hidden;
-		margin: 26px 0 20px;
+		margin: 0;
 		@include border-radius($card_radius);
 	}
 
