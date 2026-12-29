@@ -22,14 +22,12 @@
 	}
 
 	h1 {
-		font-size: 57px;
-		font-weight: 700;
+		font-size: 25px;
+		font-weight: 300;
 		letter-spacing: -0.04em;
 		line-height: 1em;
 		margin-left: -3px;
-		margin-bottom: 10px;
-		margin-top: 35px;
-		color: #222222;
+		color: #333;
 	}
 
 	h2 {
@@ -355,23 +353,11 @@
 	}
 
 	.activity-header {
-		display: flex;
-		align-items: baseline;
-		gap: 8px;
 		margin-bottom: 14px;
 
 		h2 {
 			margin: 0 0 0 -3px;
 		}
-	}
-
-	.activity-total {
-		color: $color_meta;
-		font-size: 14px;
-		font-weight: 400;
-		letter-spacing: 0;
-		margin-left: 2px;
-		white-space: nowrap;
 	}
 
 	.activity-months,
@@ -623,11 +609,6 @@
 	$kids_pink: #D989A5;
 	$kids_blue_soft: #F3F8FC;
 	$kids_pink_soft: #FCF4F7;
-
-	#kids {
-		font-size: 32px;
-		margin-bottom: 20px;
-	}
 
 	.kids-page,
 	.kids-page *,
@@ -1061,10 +1042,6 @@ footer {
 		width: 500px;
 	}
 
-	h1 {
-		font-size: 35px;
-	}
-
 	article .body blockquote h3 {
 		font-size: 26px;
 		line-height: 1.5em;
@@ -1132,10 +1109,6 @@ footer {
 	#column {
 		width: auto;
 		padding: 30px;
-	}
-
-	h1 {
-		font-size: 24px;
 	}
 
 	article .body > p {
@@ -1240,10 +1213,6 @@ footer {
 		line-height: 1.65;
 	}
 
-	#kids {
-		font-size: 28px;
-	}
-
 	article .body blockquote h3 {
 		font-size: 18px;
 		line-height: 1.0em;
@@ -1257,10 +1226,6 @@ footer {
 
 @media (max-width: 290px)
 {
-	h1 {
-		font-size: 18px;
-	}
-
 	header #title {
 		display: none;
 	}
@@ -1332,7 +1297,6 @@ footer {
 		}
 	}
 
-	.activity-total,
 	.activity-month,
 	.activity-readout {
 		color: $color_dark_meta;

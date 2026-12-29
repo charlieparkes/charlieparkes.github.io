@@ -1,5 +1,6 @@
 ---
 layout: default
+title: Home
 ---
 
 ## Projects
@@ -36,11 +37,10 @@ layout: default
 <div class="activity" id="activity">
   <div class="activity-header">
     <h2>Activity</h2>
-    <span class="activity-total">{{ site.data.contributions.total }} in the last year</span>
   </div>
   <div class="activity-months" id="activity-months" aria-hidden="true"></div>
   <div class="activity-graph" id="activity-graph"></div>
-  <p class="activity-readout" id="activity-readout" aria-live="polite"></p>
+  <p class="activity-readout" id="activity-readout" aria-live="polite">{{ site.data.contributions.total }} in the last year</p>
 </div>
 
 <script type="application/json" id="contributions-data">{{ site.data.contributions | jsonify }}</script>
@@ -71,6 +71,7 @@ layout: default
     return;
   }
 
+  var yearSummary = (typeof data.total === "number" ? data.total : 0) + " in the last year";
   var counts = {};
   var levels = {};
   var weeks = data.weeks || [];
@@ -111,24 +112,57 @@ layout: default
   }
 
   var selected = null;
-  var mostRecentActive = null;
   var weekEls = [];
   var monthEls = [];
   var weekMeta = [];
   var visibleCount = 0;
 
+  function ensureTabStop() {
+    if (selected) {
+      return;
+    }
+    var fallback = latestVisibleDay();
+    if (fallback) {
+      fallback.tabIndex = 0;
+    }
+  }
+
+  function clearSelection() {
+    if (selected) {
+      selected.classList.remove("is-selected");
+      selected.removeAttribute("aria-selected");
+      selected.tabIndex = -1;
+      selected = null;
+    }
+    readout.textContent = yearSummary;
+    ensureTabStop();
+  }
+
   function selectDay(cell) {
-    if (!cell) {
+    if (!cell || selected === cell) {
       return;
     }
     if (selected) {
       selected.classList.remove("is-selected");
+      selected.removeAttribute("aria-selected");
       selected.tabIndex = -1;
     }
     selected = cell;
     cell.classList.add("is-selected");
+    cell.setAttribute("aria-selected", "true");
     cell.tabIndex = 0;
     readout.textContent = cell.getAttribute("data-readout") || "";
+  }
+
+  function toggleDay(cell) {
+    if (!cell) {
+      return;
+    }
+    if (selected === cell) {
+      clearSelection();
+      return;
+    }
+    selectDay(cell);
   }
 
   function isVisibleCell(cell) {
@@ -194,15 +228,15 @@ layout: default
     }
   }
 
-  function syncSelection(preferLatest) {
+  function syncSelection() {
+    if (!selected) {
+      ensureTabStop();
+      return;
+    }
     if (isVisibleCell(selected)) {
       return;
     }
-    if (!preferLatest && isVisibleCell(mostRecentActive)) {
-      selectDay(mostRecentActive);
-      return;
-    }
-    selectDay(latestVisibleDay());
+    clearSelection();
   }
 
   function applyVisibleWeeks(count) {
@@ -222,7 +256,7 @@ layout: default
       return;
     }
     applyVisibleWeeks(next);
-    syncSelection(true);
+    syncSelection();
   }
 
   var endMs = utcMsFromIso(data.updated_at);
@@ -270,20 +304,23 @@ layout: default
       cell.setAttribute("data-date", iso);
       cell.setAttribute("aria-label", text);
       cell.setAttribute("role", "gridcell");
-      cell.addEventListener("mouseenter", function (event) {
-        selectDay(event.currentTarget);
-      });
-      cell.addEventListener("focus", function (event) {
-        selectDay(event.currentTarget);
+      cell.addEventListener("mousedown", function (event) {
+        event.preventDefault();
       });
       cell.addEventListener("click", function (event) {
+        var target = event.currentTarget;
+        toggleDay(target);
+        if (selected === target) {
+          target.focus();
+        }
+      });
+      cell.addEventListener("focus", function (event) {
+        if (selected === event.currentTarget) {
+          return;
+        }
         selectDay(event.currentTarget);
       });
       weekEl.appendChild(cell);
-
-      if (count > 0) {
-        mostRecentActive = cell;
-      }
     }
 
     graph.appendChild(weekEl);
@@ -297,10 +334,19 @@ layout: default
   }
 
   graph.addEventListener("keydown", function (event) {
-    if (!selected) {
+    var from = selected;
+    if (!from && document.activeElement && graph.contains(document.activeElement)) {
+      from = document.activeElement;
+    }
+    if (!from || !from.getAttribute("data-date")) {
       return;
     }
-    var date = selected.getAttribute("data-date");
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleDay(from);
+      return;
+    }
+    var date = from.getAttribute("data-date");
     var delta = 0;
     if (event.key === "ArrowLeft") {
       delta = -7;
@@ -322,7 +368,7 @@ layout: default
   });
 
   applyVisibleWeeks(weeksThatFit(availableWidth()));
-  syncSelection(false);
+  clearSelection();
 
   if (typeof ResizeObserver === "function") {
     var resizeObserver = new ResizeObserver(function () {
