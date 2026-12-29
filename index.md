@@ -384,6 +384,8 @@ title: Home
         toggleDay(target);
         if (selected === target) {
           target.focus();
+        } else if (document.activeElement === target) {
+          target.blur();
         }
       });
       cell.addEventListener("focus", function (event) {
