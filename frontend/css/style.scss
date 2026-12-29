@@ -61,7 +61,7 @@
 
 	.box {
 		border: 1px solid $color_borders;
-		@include border-radius(3px);
+		@include border-radius($card_radius);
 		padding: 16px;
 	}
 
@@ -694,7 +694,7 @@
 		background-color: $kids_sage_soft;
 		overflow: hidden;
 		margin: 26px 0 20px;
-		@include border-radius(14px);
+		@include border-radius($card_radius);
 	}
 
 	.kids-gift-mark {
@@ -873,7 +873,7 @@
 		min-width: 0;
 		border: 1px solid $color_borders;
 		overflow: hidden;
-		@include border-radius(14px);
+		@include border-radius($card_radius);
 		@include transition(none);
 	}
 
