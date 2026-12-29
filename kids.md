@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /kids/
-title: Kids
+title: "Preparing our kids’ future"
 heading_id: kids
 gift_estimator: true
 ---
