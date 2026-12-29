@@ -9,7 +9,7 @@ gift_estimator: true
 <!--
 <p class="kids-intro kids-intro-story">Growing up, I often received money in birthday cards and Christmas cards from grandparents and god-parents. These days, we are fortunate to have a wealth of better options for gifting which create a long-term impact on each kid's future.</p>
 -->
-<p class="content-intro">You can contribute directly towards retirement&nbsp;(530A) or education&nbsp;(529).</p>
+<p class="content-intro">You can contribute directly towards retirement&nbsp;(530A) and education&nbsp;(529).</p>
 
 <div class="kids-page">
 <div class="kids-cards">
