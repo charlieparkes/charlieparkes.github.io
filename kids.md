@@ -4,7 +4,7 @@ permalink: /kids/
 title: Kids
 ---
 
-## Kids
+# Kids
 
 <div class="kids-page">
 <div class="kids-lead">
