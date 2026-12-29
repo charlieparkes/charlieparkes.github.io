@@ -748,18 +748,8 @@
 		color: $color_meta;
 	}
 
-	.exp-summary {
-		font-size: 13px;
-		font-weight: 400;
-		line-height: 1.4;
-		color: $color_meta;
-	}
-
-	.exp-item.is-earlier {
-		.exp-dates,
-		.exp-loc {
-			font-size: 13px;
-		}
+	.exp-line1 .exp-loc {
+		margin-top: 0;
 	}
 
 	/* Kids contribution page */
@@ -1512,8 +1502,7 @@ footer {
 	}
 
 	.exp-dates,
-	.exp-loc,
-	.exp-summary {
+	.exp-loc {
 		color: $color_dark_meta;
 	}
 

@@ -514,12 +514,9 @@ title: Home
   {% if role.earlier %}
   <li class="exp-item is-earlier">
     <div class="exp-line1">
-      <span class="exp-summary">{{ role.title }} · {{ role.company }}</span>
+      <span class="exp-loc">{{ role.title }} · {{ role.company }}</span>
       <span class="exp-dates">{{ role.dates }}</span>
     </div>
-    {% if role.location %}
-    <div class="exp-loc">{{ role.location }}</div>
-    {% endif %}
   </li>
   {% else %}
   <li class="exp-item{% if role.current %} is-current{% endif %}{% if role.kind == 'education' %} is-education{% endif %}">
