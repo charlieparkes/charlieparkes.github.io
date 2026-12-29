@@ -8,31 +8,97 @@ title: Home
 
 <div id="projects_display">
 {% for project in site.data.projects %}
-  <div class="project">
-    <div class="box project_inner clear">
-      <div class="name clear">
-        <a href="{{ project.url }}">{{ project.name }}</a>
-        <span class="meta">
-          <span class="year">{{ project.year }}</span>
-          {% if project.stars > 0 %}
-          <span class="stat" title="{{ project.stars }} stars">
-            <svg class="stat-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
-            {{ project.stars }}
-          </span>
-          {% endif %}
-          {% if project.forks > 0 %}
-          <span class="stat" title="{{ project.forks }} forks">
-            <svg class="stat-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>
-            {{ project.forks }}
-          </span>
-          {% endif %}
-        </span>
-      </div>
-      <div class="desc clear">{{ project.desc }}</div>
+  {% assign github_parts = project.url | replace: 'https://github.com/', '' | replace: 'http://github.com/', '' | split: '/' %}
+  <a class="project" href="{{ project.url }}"{% if github_parts[0] and github_parts[1] %} data-github="{{ github_parts[0] }}/{{ github_parts[1] }}"{% endif %}>
+    <div class="project-head">
+      <span class="project-name">{{ project.name }}</span>
+      <span class="project-year">{{ project.year }}</span>
     </div>
-  </div>
+    <div class="project-desc">{{ project.desc }}</div>
+    <div class="project-footer">
+      <span class="project-lang"{% unless project.language %} hidden{% endunless %}>
+        <span class="lang-dot"{% if project.language %} data-lang="{{ project.language }}"{% endif %}></span>
+        <span class="lang-name">{{ project.language }}</span>
+      </span>
+      <span class="project-stats">
+        <span class="stat stars"{% unless project.stars > 0 %} hidden{% endunless %} title="{{ project.stars | default: 0 }} stars">
+          <svg class="stat-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="stat-count">{{ project.stars | default: 0 }}</span>
+        </span>
+        <span class="stat forks"{% unless project.forks > 0 %} hidden{% endunless %} title="{{ project.forks | default: 0 }} forks">
+          <svg class="stat-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"/><path d="M12 12v3"/></svg>
+          <span class="stat-count">{{ project.forks | default: 0 }}</span>
+        </span>
+      </span>
+    </div>
+  </a>
 {% endfor %}
 </div>
+<script>
+(function () {
+  var cards = document.querySelectorAll("#projects_display .project[data-github]");
+  if (!cards.length) {
+    return;
+  }
+
+  function applyRepo(card, data) {
+    if (!data) {
+      return;
+    }
+
+    var lang = data.language || "";
+    var stars = data.stargazers_count || 0;
+    var forks = data.forks_count || 0;
+
+    var langWrap = card.querySelector(".project-lang");
+    var langDot = card.querySelector(".lang-dot");
+    var langName = card.querySelector(".lang-name");
+    if (langWrap && langDot && langName) {
+      if (lang) {
+        langName.textContent = lang;
+        langDot.setAttribute("data-lang", lang);
+        langWrap.hidden = false;
+      } else {
+        langWrap.hidden = true;
+      }
+    }
+
+    var starEl = card.querySelector(".stat.stars");
+    var starCount = starEl && starEl.querySelector(".stat-count");
+    if (starEl && starCount) {
+      starCount.textContent = String(stars);
+      starEl.setAttribute("title", stars === 1 ? "1 star" : stars + " stars");
+      starEl.hidden = stars <= 0;
+    }
+
+    var forkEl = card.querySelector(".stat.forks");
+    var forkCount = forkEl && forkEl.querySelector(".stat-count");
+    if (forkEl && forkCount) {
+      forkCount.textContent = String(forks);
+      forkEl.setAttribute("title", forks === 1 ? "1 fork" : forks + " forks");
+      forkEl.hidden = forks <= 0;
+    }
+  }
+
+  Array.prototype.forEach.call(cards, function (card) {
+    var slug = card.getAttribute("data-github");
+    if (!slug) {
+      return;
+    }
+    fetch("https://api.github.com/repos/" + slug)
+      .then(function (res) {
+        if (!res.ok) {
+          return null;
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        applyRepo(card, data);
+      })
+      .catch(function () {});
+  });
+})();
+</script>
 
 <div class="activity" id="activity">
   <div class="activity-header">
