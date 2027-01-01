@@ -513,11 +513,22 @@ title: Home
 
 <ol class="exp-timeline">
 {% for role in site.data.experience %}
+  {% assign date_parts = role.dates | split: " - " %}
+  {% assign display_dates = "" %}
+  {% for part in date_parts %}
+    {% assign tokens = part | split: " " %}
+    {% assign year_token = tokens | last %}
+    {% if display_dates == "" %}
+      {% assign display_dates = year_token %}
+    {% else %}
+      {% assign display_dates = display_dates | append: " - " | append: year_token %}
+    {% endif %}
+  {% endfor %}
   {% if role.earlier %}
   <li class="exp-item is-earlier">
     <div class="exp-line1">
       <span class="exp-loc">{{ role.title }} · {{ role.company }}</span>
-      <span class="exp-dates">{{ role.dates }}</span>
+      <span class="exp-dates">{{ display_dates }}</span>
     </div>
   </li>
   {% elsif role.kind == 'education' %}
@@ -529,7 +540,7 @@ title: Home
     </span>
     <div class="exp-line1">
       <span class="exp-company">{{ role.title }}</span>
-      <span class="exp-dates">{{ role.dates }}</span>
+      <span class="exp-dates">{{ display_dates }}</span>
     </div>
     <div class="exp-title">{{ role.company }}</div>
   </li>
@@ -537,7 +548,7 @@ title: Home
   <li class="exp-item{% if role.current %} is-current{% endif %}">
     <div class="exp-line1">
       <span class="exp-company">{{ role.company }}</span>
-      <span class="exp-dates">{{ role.dates }}</span>
+      <span class="exp-dates">{{ display_dates }}</span>
     </div>
     <div class="exp-title">{{ role.title }}</div>
     {% if role.location %}
