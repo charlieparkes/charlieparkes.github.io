@@ -112,7 +112,6 @@ title: Home
 <script type="application/json" id="contributions-data">{{ site.data.contributions | jsonify }}</script>
 <script>
 (function () {
-  var DAY_MS = 24 * 60 * 60 * 1000;
   var WEEK_COUNT = 53;
   var SLOT = 11;
   var GAP = 2;
@@ -153,16 +152,22 @@ title: Home
     }
   }
 
-  function utcMsFromIso(iso) {
+  function localMsFromIso(iso) {
     var parts = String(iso).slice(0, 10).split("-");
-    return Date.UTC(+parts[0], +parts[1] - 1, +parts[2]);
+    return new Date(+parts[0], +parts[1] - 1, +parts[2]).getTime();
   }
 
-  function isoFromUtcMs(ms) {
+  function isoFromLocalMs(ms) {
     var dt = new Date(ms);
-    var month = dt.getUTCMonth() + 1;
-    var day = dt.getUTCDate();
-    return dt.getUTCFullYear() + "-" + (month < 10 ? "0" : "") + month + "-" + (day < 10 ? "0" : "") + day;
+    var month = dt.getMonth() + 1;
+    var day = dt.getDate();
+    return dt.getFullYear() + "-" + (month < 10 ? "0" : "") + month + "-" + (day < 10 ? "0" : "") + day;
+  }
+
+  function addLocalDays(ms, days) {
+    var dt = new Date(ms);
+    dt.setDate(dt.getDate() + days);
+    return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
   }
 
   function formatReadout(iso, count) {
@@ -327,24 +332,24 @@ title: Home
     syncSelection();
   }
 
-  var endMs = utcMsFromIso(data.updated_at);
-  var endDow = new Date(endMs).getUTCDay();
-  var lastSunday = endMs - endDow * DAY_MS;
-  var firstSunday = lastSunday - 52 * 7 * DAY_MS;
+  var now = new Date();
+  var endMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  var lastSunday = addLocalDays(endMs, -new Date(endMs).getDay());
+  var firstSunday = addLocalDays(lastSunday, -52 * 7);
 
   graph.setAttribute("role", "grid");
   graph.setAttribute("aria-label", "Contribution activity in the last year");
 
   for (var wi = 0; wi < WEEK_COUNT; wi++) {
-    var weekStart = firstSunday + wi * 7 * DAY_MS;
+    var weekStart = addLocalDays(firstSunday, wi * 7);
     var weekEl = document.createElement("div");
     weekEl.className = "activity-week";
     weekEl.setAttribute("role", "row");
     var meta = { monthStartLabel: "", firstDayMonth: "", monthStartKey: "", firstDayKey: "" };
 
     for (var di = 0; di < 7; di++) {
-      var dayMs = weekStart + di * DAY_MS;
-      var iso = isoFromUtcMs(dayMs);
+      var dayMs = addLocalDays(weekStart, di);
+      var iso = isoFromLocalMs(dayMs);
 
       if (dayMs > endMs) {
         var spacer = document.createElement("div");
@@ -357,11 +362,11 @@ title: Home
       var dayDate = new Date(dayMs);
       var monthKey = iso.slice(0, 7);
       if (!meta.firstDayMonth) {
-        meta.firstDayMonth = MONTHS[dayDate.getUTCMonth()];
+        meta.firstDayMonth = MONTHS[dayDate.getMonth()];
         meta.firstDayKey = monthKey;
       }
-      if (dayDate.getUTCDate() === 1) {
-        meta.monthStartLabel = MONTHS[dayDate.getUTCMonth()];
+      if (dayDate.getDate() === 1) {
+        meta.monthStartLabel = MONTHS[dayDate.getMonth()];
         meta.monthStartKey = monthKey;
       }
 
@@ -438,7 +443,7 @@ title: Home
       return;
     }
     event.preventDefault();
-    var next = graph.querySelector('[data-date="' + isoFromUtcMs(utcMsFromIso(date) + delta * DAY_MS) + '"]');
+    var next = graph.querySelector('[data-date="' + isoFromLocalMs(addLocalDays(localMsFromIso(date), delta)) + '"]');
     if (isVisibleCell(next)) {
       selectDay(next);
       next.focus();
