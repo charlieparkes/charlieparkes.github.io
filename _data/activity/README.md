@@ -2,9 +2,16 @@
 
 The homepage Activity chart sums per-day counts from the files listed in
 `_data/activity_sources.yml`. Files that are not in that manifest are not
-loaded, even if they sit in this directory. Color levels, the yearly total, and
-the selected-day details line all use the combined series. Source names are not
-shown on the chart.
+loaded, even if they sit in this directory. The yearly total and the
+selected-day details line use the combined series. Source names are not shown
+on the chart.
+
+Shade levels use the CSS buckets `level-0` through `level-4`. Empty days stay
+`level-0`. Active days are scaled from the lowest and highest nonzero counts
+among the weeks currently on screen, split into four buckets. If every visible
+active day has the same count, they all use `level-4`. The scale is recalculated
+when the number of visible weeks changes. Per-source `level` fields in GitHub
+data are ignored.
 
 `github.json` is written by `scripts/fetch_contributions.py` from public GitHub
 contributions. Point more manifest entries at other files for other sources,
