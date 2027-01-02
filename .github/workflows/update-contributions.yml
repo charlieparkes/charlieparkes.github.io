@@ -2,8 +2,8 @@ name: Update contributions
 
 on:
   schedule:
-    # Hourly, every day.
-    - cron: "0 * * * *"
+    # Weekly on Sunday nights: 04:00 UTC Monday is 10:00 PM CST / 11:00 PM CDT Sunday.
+    - cron: "0 4 * * 1"
   workflow_dispatch:
 
 permissions:
