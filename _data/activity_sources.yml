@@ -1,0 +1,4 @@
+# Homepage Activity chart sources. Only files listed here are loaded and summed.
+# Paths are relative to _data/. See _data/activity/README.md for the format.
+- id: github
+  file: activity/github.json

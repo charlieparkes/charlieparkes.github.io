@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch public GitHub contribution counts into a Jekyll data file."""
+"""Fetch public GitHub contribution counts into _data/activity/github.json.
+
+The homepage chart only loads this file if it is listed in
+_data/activity_sources.yml.
+"""
 
 from __future__ import annotations
 
@@ -16,7 +20,7 @@ from typing import Any
 
 GRAPHQL_URL = "https://api.github.com/graphql"
 DEFAULT_USERNAME = "charlieparkes"
-DEFAULT_OUTPUT = "_data/contributions.json"
+DEFAULT_OUTPUT = "_data/activity/github.json"
 USER_AGENT = "charlieparkes.github.io-contributions"
 
 LEVELS = {
@@ -159,7 +163,7 @@ def write_json(path: Path, data: dict[str, Any]) -> None:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Fetch public GitHub contribution counts into a Jekyll data file."
+        description="Fetch public GitHub contribution counts into _data/activity/github.json."
     )
     parser.add_argument("--username", default=DEFAULT_USERNAME)
     parser.add_argument("--output", default=DEFAULT_OUTPUT)

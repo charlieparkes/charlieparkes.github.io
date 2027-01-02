@@ -100,16 +100,33 @@ title: Home
 })();
 </script>
 
+{% assign activity_manifest = site.data.activity_sources %}
+{% if activity_manifest.sources %}
+  {% assign activity_manifest = activity_manifest.sources %}
+{% endif %}
+{% assign activity_total = 0 %}
+{% for activity_entry in activity_manifest %}
+  {% unless activity_entry.enabled == false %}
+    {% include activity-source.html %}
+    {% if activity_node.total %}
+      {% assign activity_total = activity_total | plus: activity_node.total %}
+    {% elsif activity_node.days %}
+      {% for activity_day in activity_node.days %}
+        {% assign activity_total = activity_total | plus: activity_day.count %}
+      {% endfor %}
+    {% endif %}
+  {% endunless %}
+{% endfor %}
 <div class="activity" id="activity">
   <div class="activity-header">
     <h2>Activity</h2>
   </div>
   <div class="activity-months" id="activity-months" aria-hidden="true"></div>
   <div class="activity-graph" id="activity-graph"></div>
-  <p class="activity-readout" id="activity-readout" aria-live="polite">{{ site.data.contributions.total }} in the last year</p>
+  <p class="activity-readout" id="activity-readout" aria-live="polite">{{ activity_total }} in the last year</p>
 </div>
 
-<script type="application/json" id="contributions-data">{{ site.data.contributions | jsonify }}</script>
+<script type="application/json" id="activity-data">[{% assign activity_json_sep = "" %}{% for activity_entry in activity_manifest %}{% unless activity_entry.enabled == false %}{% include activity-source.html %}{% if activity_node.weeks or activity_node.days or activity_node[0] %}{{ activity_json_sep }}{% assign activity_json_sep = "," %}{{ activity_node | jsonify }}{% endif %}{% endunless %}{% endfor %}]</script>
 <script>
 (function () {
   var WEEK_COUNT = 53;
@@ -117,7 +134,7 @@ title: Home
   var GAP = 2;
   var PITCH = SLOT + GAP;
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var dataEl = document.getElementById("contributions-data");
+  var dataEl = document.getElementById("activity-data");
   var activity = document.getElementById("activity");
   var graph = document.getElementById("activity-graph");
   var monthsRow = document.getElementById("activity-months");
@@ -126,31 +143,66 @@ title: Home
     return;
   }
 
-  var data;
+  var sources;
   try {
-    data = JSON.parse(dataEl.textContent);
+    sources = JSON.parse(dataEl.textContent);
   } catch (err) {
     return;
   }
-  if (!data || !data.updated_at) {
-    return;
+  if (!Array.isArray(sources)) {
+    sources = [];
   }
 
-  var yearSummary = (typeof data.total === "number" ? data.total : 0) + " in the last year";
   var counts = {};
-  var levels = {};
-  var weeks = data.weeks || [];
-  for (var w = 0; w < weeks.length; w++) {
-    var days = (weeks[w] && weeks[w].days) || [];
-    for (var d = 0; d < days.length; d++) {
-      var entry = days[d];
-      if (!entry || !entry.date) {
-        continue;
+
+  function addDay(entry) {
+    if (!entry || entry.date == null) {
+      return;
+    }
+    var date = String(entry.date).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return;
+    }
+    var count = entry.count;
+    if (typeof count !== "number" || !isFinite(count) || count < 0) {
+      return;
+    }
+    counts[date] = (counts[date] || 0) + Math.floor(count);
+  }
+
+  function addSource(source) {
+    if (!source) {
+      return;
+    }
+    if (Array.isArray(source)) {
+      for (var i = 0; i < source.length; i++) {
+        addDay(source[i]);
       }
-      counts[entry.date] = entry.count || 0;
-      levels[entry.date] = entry.level || 0;
+      return;
+    }
+    if (typeof source !== "object") {
+      return;
+    }
+    if (Array.isArray(source.days)) {
+      for (var d = 0; d < source.days.length; d++) {
+        addDay(source.days[d]);
+      }
+      return;
+    }
+    var weeks = source.weeks || [];
+    for (var w = 0; w < weeks.length; w++) {
+      var days = (weeks[w] && weeks[w].days) || [];
+      for (var di = 0; di < days.length; di++) {
+        addDay(days[di]);
+      }
     }
   }
+
+  for (var s = 0; s < sources.length; s++) {
+    addSource(sources[s]);
+  }
+
+  var yearSummary = "0 in the last year";
 
   function localMsFromIso(iso) {
     var parts = String(iso).slice(0, 10).split("-");
@@ -180,6 +232,36 @@ title: Home
       return "1 contribution on " + label;
     }
     return count + " contributions on " + label;
+  }
+
+  function levelForCount(count, min, max) {
+    if (count <= 0) {
+      return 0;
+    }
+    if (min === max) {
+      return 4;
+    }
+    var t = (count - min) / (max - min);
+    var bucket = Math.floor(t * 4);
+    if (bucket > 3) {
+      bucket = 3;
+    }
+    if (bucket < 0) {
+      bucket = 0;
+    }
+    return bucket + 1;
+  }
+
+  function cellCount(cell) {
+    return parseInt(cell.getAttribute("data-count"), 10) || 0;
+  }
+
+  function setCellLevel(cell, level) {
+    var i;
+    for (i = 0; i <= 4; i++) {
+      cell.classList.remove("level-" + i);
+    }
+    cell.classList.add("level-" + level);
   }
 
   var selected = null;
@@ -312,6 +394,37 @@ title: Home
     clearSelection();
   }
 
+  function applyVisibleLevels() {
+    var min = Infinity;
+    var max = -Infinity;
+    var i;
+    var cell;
+    var count;
+    for (i = 0; i < dayCells.length; i++) {
+      cell = dayCells[i];
+      if (!isVisibleCell(cell)) {
+        continue;
+      }
+      count = cellCount(cell);
+      if (count > 0) {
+        if (count < min) {
+          min = count;
+        }
+        if (count > max) {
+          max = count;
+        }
+      }
+    }
+    if (min === Infinity) {
+      min = 0;
+      max = 0;
+    }
+    for (i = 0; i < dayCells.length; i++) {
+      cell = dayCells[i];
+      setCellLevel(cell, levelForCount(cellCount(cell), min, max));
+    }
+  }
+
   function applyVisibleWeeks(count) {
     visibleCount = count;
     var start = WEEK_COUNT - count;
@@ -321,6 +434,7 @@ title: Home
       monthEls[i].hidden = hide;
     }
     applyMonthLabels(start);
+    applyVisibleLevels();
   }
 
   function updateScale() {
@@ -336,6 +450,11 @@ title: Home
   var endMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   var lastSunday = addLocalDays(endMs, -new Date(endMs).getDay());
   var firstSunday = addLocalDays(lastSunday, -52 * 7);
+  var yearTotal = 0;
+  for (var cursor = firstSunday; cursor <= endMs; cursor = addLocalDays(cursor, 1)) {
+    yearTotal += counts[isoFromLocalMs(cursor)] || 0;
+  }
+  yearSummary = yearTotal + " in the last year";
 
   graph.setAttribute("role", "grid");
   graph.setAttribute("aria-label", "Contribution activity in the last year");
@@ -371,13 +490,13 @@ title: Home
       }
 
       var count = counts[iso] || 0;
-      var level = count === 0 ? 0 : (levels[iso] || 0);
       var cell = document.createElement("div");
-      cell.className = "activity-day level-" + level;
+      cell.className = "activity-day level-0";
       cell.tabIndex = -1;
       var text = formatReadout(iso, count);
       cell.setAttribute("data-readout", text);
       cell.setAttribute("data-date", iso);
+      cell.setAttribute("data-count", String(count));
       cell.setAttribute("data-month", monthKey);
       cell.setAttribute("aria-label", text);
       cell.setAttribute("role", "gridcell");
