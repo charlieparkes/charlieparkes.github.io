@@ -100,16 +100,33 @@ title: Home
 })();
 </script>
 
+{% assign activity_manifest = site.data.activity_sources %}
+{% if activity_manifest.sources %}
+  {% assign activity_manifest = activity_manifest.sources %}
+{% endif %}
+{% assign activity_total = 0 %}
+{% for activity_entry in activity_manifest %}
+  {% unless activity_entry.enabled == false %}
+    {% include activity-source.html %}
+    {% if activity_node.total %}
+      {% assign activity_total = activity_total | plus: activity_node.total %}
+    {% elsif activity_node.days %}
+      {% for activity_day in activity_node.days %}
+        {% assign activity_total = activity_total | plus: activity_day.count %}
+      {% endfor %}
+    {% endif %}
+  {% endunless %}
+{% endfor %}
 <div class="activity" id="activity">
   <div class="activity-header">
     <h2>Activity</h2>
   </div>
   <div class="activity-months" id="activity-months" aria-hidden="true"></div>
   <div class="activity-graph" id="activity-graph"></div>
-  <p class="activity-readout" id="activity-readout" aria-live="polite">{{ site.data.contributions.total }} in the last year</p>
+  <p class="activity-readout" id="activity-readout" aria-live="polite">{{ activity_total }} in the last year</p>
 </div>
 
-<script type="application/json" id="contributions-data">{{ site.data.contributions | jsonify }}</script>
+<script type="application/json" id="activity-data">[{% assign activity_json_sep = "" %}{% for activity_entry in activity_manifest %}{% unless activity_entry.enabled == false %}{% include activity-source.html %}{% if activity_node.weeks or activity_node.days or activity_node[0] %}{{ activity_json_sep }}{% assign activity_json_sep = "," %}{{ activity_node | jsonify }}{% endif %}{% endunless %}{% endfor %}]</script>
 <script>
 (function () {
   var WEEK_COUNT = 53;
@@ -117,7 +134,7 @@ title: Home
   var GAP = 2;
   var PITCH = SLOT + GAP;
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var dataEl = document.getElementById("contributions-data");
+  var dataEl = document.getElementById("activity-data");
   var activity = document.getElementById("activity");
   var graph = document.getElementById("activity-graph");
   var monthsRow = document.getElementById("activity-months");
@@ -126,31 +143,66 @@ title: Home
     return;
   }
 
-  var data;
+  var sources;
   try {
-    data = JSON.parse(dataEl.textContent);
+    sources = JSON.parse(dataEl.textContent);
   } catch (err) {
     return;
   }
-  if (!data || !data.updated_at) {
-    return;
+  if (!Array.isArray(sources)) {
+    sources = [];
   }
 
-  var yearSummary = (typeof data.total === "number" ? data.total : 0) + " in the last year";
   var counts = {};
-  var levels = {};
-  var weeks = data.weeks || [];
-  for (var w = 0; w < weeks.length; w++) {
-    var days = (weeks[w] && weeks[w].days) || [];
-    for (var d = 0; d < days.length; d++) {
-      var entry = days[d];
-      if (!entry || !entry.date) {
-        continue;
+
+  function addDay(entry) {
+    if (!entry || entry.date == null) {
+      return;
+    }
+    var date = String(entry.date).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return;
+    }
+    var count = entry.count;
+    if (typeof count !== "number" || !isFinite(count) || count < 0) {
+      return;
+    }
+    counts[date] = (counts[date] || 0) + Math.floor(count);
+  }
+
+  function addSource(source) {
+    if (!source) {
+      return;
+    }
+    if (Array.isArray(source)) {
+      for (var i = 0; i < source.length; i++) {
+        addDay(source[i]);
       }
-      counts[entry.date] = entry.count || 0;
-      levels[entry.date] = entry.level || 0;
+      return;
+    }
+    if (typeof source !== "object") {
+      return;
+    }
+    if (Array.isArray(source.days)) {
+      for (var d = 0; d < source.days.length; d++) {
+        addDay(source.days[d]);
+      }
+      return;
+    }
+    var weeks = source.weeks || [];
+    for (var w = 0; w < weeks.length; w++) {
+      var days = (weeks[w] && weeks[w].days) || [];
+      for (var di = 0; di < days.length; di++) {
+        addDay(days[di]);
+      }
     }
   }
+
+  for (var s = 0; s < sources.length; s++) {
+    addSource(sources[s]);
+  }
+
+  var yearSummary = "0 in the last year";
 
   function localMsFromIso(iso) {
     var parts = String(iso).slice(0, 10).split("-");
@@ -180,6 +232,41 @@ title: Home
       return "1 contribution on " + label;
     }
     return count + " contributions on " + label;
+  }
+
+  function quartileThresholds(values) {
+    if (!values.length) {
+      return [0, 0, 0];
+    }
+    var sorted = values.slice().sort(function (a, b) {
+      return a - b;
+    });
+    function pct(p) {
+      var idx = (sorted.length - 1) * p;
+      var lo = Math.floor(idx);
+      var hi = Math.ceil(idx);
+      if (lo === hi) {
+        return sorted[lo];
+      }
+      return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+    }
+    return [pct(0.25), pct(0.5), pct(0.75)];
+  }
+
+  function levelForCount(count, thresholds) {
+    if (count <= 0) {
+      return 0;
+    }
+    if (count > thresholds[2]) {
+      return 4;
+    }
+    if (count > thresholds[1]) {
+      return 3;
+    }
+    if (count > thresholds[0]) {
+      return 2;
+    }
+    return 1;
   }
 
   var selected = null;
@@ -336,6 +423,17 @@ title: Home
   var endMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   var lastSunday = addLocalDays(endMs, -new Date(endMs).getDay());
   var firstSunday = addLocalDays(lastSunday, -52 * 7);
+  var yearTotal = 0;
+  var windowValues = [];
+  for (var cursor = firstSunday; cursor <= endMs; cursor = addLocalDays(cursor, 1)) {
+    var windowCount = counts[isoFromLocalMs(cursor)] || 0;
+    yearTotal += windowCount;
+    if (windowCount > 0) {
+      windowValues.push(windowCount);
+    }
+  }
+  yearSummary = yearTotal + " in the last year";
+  var thresholds = quartileThresholds(windowValues);
 
   graph.setAttribute("role", "grid");
   graph.setAttribute("aria-label", "Contribution activity in the last year");
@@ -371,7 +469,7 @@ title: Home
       }
 
       var count = counts[iso] || 0;
-      var level = count === 0 ? 0 : (levels[iso] || 0);
+      var level = levelForCount(count, thresholds);
       var cell = document.createElement("div");
       cell.className = "activity-day level-" + level;
       cell.tabIndex = -1;

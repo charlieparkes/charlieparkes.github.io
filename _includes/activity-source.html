@@ -1,0 +1,31 @@
+{% assign activity_node = false %}
+{% assign activity_file = activity_entry.file | default: activity_entry.path | default: "" %}
+{% if activity_file != "" %}
+  {% assign activity_file = activity_file | split: "_data/" | last %}
+  {% assign activity_file = activity_file | replace: ".json", "" | replace: ".yaml", "" | replace: ".yml", "" | replace: ".csv", "" | replace: ".tsv", "" %}
+  {% assign activity_parts = activity_file | split: "/" %}
+  {% assign activity_keys = "" %}
+  {% for activity_part in activity_parts %}
+    {% if activity_part != "" %}
+      {% if activity_keys != "" %}
+        {% assign activity_keys = activity_keys | append: "|" %}
+      {% endif %}
+      {% assign activity_keys = activity_keys | append: activity_part %}
+    {% endif %}
+  {% endfor %}
+  {% assign activity_parts = activity_keys | split: "|" %}
+  {% assign activity_depth = activity_parts | size %}
+  {% assign activity_p0 = activity_parts[0] %}
+  {% assign activity_p1 = activity_parts[1] %}
+  {% assign activity_p2 = activity_parts[2] %}
+  {% assign activity_p3 = activity_parts[3] %}
+  {% if activity_depth == 1 %}
+    {% assign activity_node = site.data[activity_p0] %}
+  {% elsif activity_depth == 2 %}
+    {% assign activity_node = site.data[activity_p0][activity_p1] %}
+  {% elsif activity_depth == 3 %}
+    {% assign activity_node = site.data[activity_p0][activity_p1][activity_p2] %}
+  {% elsif activity_depth == 4 %}
+    {% assign activity_node = site.data[activity_p0][activity_p1][activity_p2][activity_p3] %}
+  {% endif %}
+{% endif %}

@@ -2,8 +2,8 @@ name: Update contributions
 
 on:
   schedule:
-    # Weekly on Sunday nights: 04:00 UTC Monday is 10:00 PM CST / 11:00 PM CDT Sunday.
-    - cron: "0 4 * * 1"
+    # Hourly, every day.
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   update:
-    name: Fetch weekly contribution counts
+    name: Fetch contribution counts
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -28,10 +28,10 @@ jobs:
         run: |
           git config user.name "bot"
           git config user.email "bot@charliemathews.com"
-          if [ -z "$(git status --porcelain _data/contributions.json)" ]; then
+          if [ -z "$(git status --porcelain _data/activity/github.json)" ]; then
             echo "No contribution data changes."
             exit 0
           fi
-          git add _data/contributions.json
+          git add _data/activity/github.json
           git commit -m "Update contribution heatmap data" -m "Co-authored-by: bot <bot@charliemathews.com>"
           git push origin HEAD:master

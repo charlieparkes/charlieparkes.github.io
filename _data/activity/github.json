@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-28T20:01:27Z",
+  "updated_at": "2027-01-02T14:35:22Z",
   "username": "charlieparkes",
-  "total": 192,
+  "total": 228,
   "weeks": [
     {
       "days": [
         {
           "date": "2026-08-22",
           "count": 20,
-          "level": 4
+          "level": 3
         }
       ]
     },
@@ -17,12 +17,12 @@
         {
           "date": "2026-08-26",
           "count": 5,
-          "level": 2
+          "level": 1
         },
         {
           "date": "2026-08-27",
           "count": 10,
-          "level": 3
+          "level": 2
         },
         {
           "date": "2026-08-28",
@@ -32,7 +32,7 @@
         {
           "date": "2026-08-29",
           "count": 9,
-          "level": 3
+          "level": 2
         }
       ]
     },
@@ -51,7 +51,7 @@
         {
           "date": "2026-09-04",
           "count": 24,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-09-05",
@@ -65,12 +65,12 @@
         {
           "date": "2026-09-06",
           "count": 10,
-          "level": 3
+          "level": 2
         },
         {
           "date": "2026-09-07",
           "count": 6,
-          "level": 2
+          "level": 1
         }
       ]
     },
@@ -88,7 +88,7 @@
         {
           "date": "2026-10-12",
           "count": 5,
-          "level": 2
+          "level": 1
         }
       ]
     },
@@ -111,7 +111,7 @@
         {
           "date": "2026-11-17",
           "count": 17,
-          "level": 4
+          "level": 3
         }
       ]
     },
@@ -120,12 +120,12 @@
         {
           "date": "2026-11-23",
           "count": 6,
-          "level": 2
+          "level": 1
         },
         {
           "date": "2026-11-24",
           "count": 8,
-          "level": 2
+          "level": 1
         }
       ]
     },
@@ -134,11 +134,16 @@
         {
           "date": "2026-12-27",
           "count": 15,
-          "level": 4
+          "level": 2
         },
         {
           "date": "2026-12-28",
-          "count": 1,
+          "count": 33,
+          "level": 4
+        },
+        {
+          "date": "2027-01-01",
+          "count": 4,
           "level": 1
         }
       ]
